@@ -1,0 +1,20 @@
+[
+  {
+    "id": "lovedan_net_2b7894",
+    "name": "艾旦影视",
+    "url": "https://lovedan.net/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "fqzy_me_c2c8c3",
+    "name": "番茄资源站",
+    "url": "https://fqzy.me/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "cdn_dzzyapi_com_b876b3",
+    "name": "大众资源采集接口",
+    "url": "https://cdn.dzzyapi.com/api.php/provide/vod",
+    "isEnabled": true
+  }
+]
