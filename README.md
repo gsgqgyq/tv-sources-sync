@@ -13,10 +13,10 @@
 
 ## 输出文件清单（`dist/`）
 
-将下方 `<USER>/<REPO>` 替换为你推送后的 GitHub 用户名与仓库名：
+将下方 `gsgqgyq/tv-sources-sync` 替换为你推送后的 GitHub 用户名与仓库名：
 
-- GitHub Raw 前缀：`https://raw.githubusercontent.com/<USER>/<REPO>/main/dist/`
-- jsDelivr CDN 前缀（国内更稳）：`https://cdn.jsdelivr.net/gh/<USER>/<REPO>@main/dist/`
+- GitHub Raw 前缀：`https://raw.githubusercontent.com/gsgqgyq/tv-sources-sync/main/dist/`
+- jsDelivr CDN 前缀（国内更稳）：`https://cdn.jsdelivr.net/gh/gsgqgyq/tv-sources-sync@main/dist/`
 
 ### 1. 给 OUONNKI TV（填入「添加订阅」，支持自动刷新）
 
@@ -48,7 +48,7 @@
 1. 在 GitHub 新建一个仓库（Public 仓库可直接使用 Raw / jsDelivr 链接无需 Token；若建 Private 仓库，e-show / OUONNKI TV 需带 Token 访问）。
 2. 在本目录推送代码：
    ```bash
-   git remote add origin https://github.com/<USER>/<REPO>.git
+   git remote add origin https://github.com/gsgqgyq/tv-sources-sync.git
    git push -u origin main
    ```
 3. 打开 GitHub 仓库 → **Actions** 标签页，确认 `Sync TV Sources` 已启用。
