@@ -51,6 +51,8 @@ ADULT_KEYWORDS = [
 ]
 
 SHORTS_KEYWORDS = ["短剧", "爽剧", "微短剧"]
+ANIME_KEYWORDS = ["动漫", "番剧", "二次元", "樱花", "魔都动漫"]
+TV_PLATFORM_KEYWORDS = ["点播", "爱奇艺", "iqiyi", "优酷", "U酷", "360", "新浪", "虎牙", "电视", "TV", "腾讯", "芒果", "搜狐"]
 
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
@@ -82,10 +84,25 @@ def url_dedup_key(url: str) -> str:
 
 def clean_name(name: str) -> str:
     s = (name or "").strip()
-    # Strip decorative leading prefixes like "🎬-" or "🎬" for cleaner display
-    s = re.sub(r"^[🎬📺🔥⚡🔞\s\-]+", "", s).strip()
+    # Strip decorative leading emojis/prefixes for consistent category tagging
+    s = re.sub(r"^[🎬📺🔥⚡🔞📱🎌✨🔅🎞️🍿🌟💎\ufe0f\s\-•·]+", "", s).strip()
     s = re.sub(r"[\-]+$", "", s).strip()
     return s or (name or "").strip()
+
+
+def format_display_name(rec: dict) -> str:
+    base = clean_name(rec.get("name", ""))
+    if rec.get("is_adult"):
+        return f"🔞 {base}"
+    if rec.get("is_shorts"):
+        return f"📱 {base}"
+    if rec.get("is_anime") or any(k.lower() in base.lower() for k in ANIME_KEYWORDS):
+        return f"🎌 {base}"
+    if rec.get("no_ad") or any(k in base for k in ["无广", "无水印", "纯净", "极品"]):
+        return f"✨ {base}"
+    if any(k.lower() in base.lower() for k in TV_PLATFORM_KEYWORDS):
+        return f"📺 {base}"
+    return f"🎬 {base}"
 
 
 def make_stable_key(url: str) -> str:
@@ -253,14 +270,23 @@ def test_vod(rec: dict) -> dict:
             times = [str(it.get("vod_time", "")) for it in items if it.get("vod_time")]
             out["latest_time"] = max(times) if times else ""
             out["has_m3u8"] = any(".m3u8" in str(it.get("vod_play_url", "")).lower() for it in items)
-            # Detect shorts-focused site by item types/names if not already tagged
-            if not out["is_adult"] and not out["is_shorts"]:
-                short_hits = sum(
-                    1 for it in items[:10]
-                    if "短剧" in str(it.get("type_name", "")) or "短剧" in str(it.get("vod_name", ""))
-                )
-                if len(items[:10]) > 0 and short_hits / len(items[:10]) >= 0.7:
-                    out["is_shorts"] = True
+            # Detect shorts-focused and anime-focused sites by item types/names
+            if not out["is_adult"]:
+                sample = items[:10]
+                if sample:
+                    if not out["is_shorts"]:
+                        short_hits = sum(
+                            1 for it in sample
+                            if "短剧" in str(it.get("type_name", "")) or "短剧" in str(it.get("vod_name", ""))
+                        )
+                        if short_hits / len(sample) >= 0.7:
+                            out["is_shorts"] = True
+                    anime_hits = sum(
+                        1 for it in sample
+                        if any(k in str(it.get("type_name", "")) for k in ["动漫", "番剧", "动画"])
+                    )
+                    if anime_hits / len(sample) >= 0.9:
+                        out["is_anime"] = True
     except urllib.error.HTTPError as e:
         out["latency_ms"] = round((time.time() - t0) * 1000)
         out["error"] = f"HTTP_{e.code}"
@@ -312,7 +338,7 @@ def to_eshow_db(records: list) -> dict:
         seen_keys.add(key)
         entry = {
             "key": key,
-            "name": r["name"],
+            "name": format_display_name(r),
             "api": r["url"],
         }
         if r.get("no_ad"):
@@ -331,7 +357,7 @@ def to_ouonnki_sub(records: list) -> list:
         seen_ids.add(sid)
         items.append({
             "id": sid,
-            "name": r["name"],
+            "name": format_display_name(r),
             "url": r["url"],
             "isEnabled": True,
         })

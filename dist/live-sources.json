@@ -1,10 +1,18 @@
 [
   {
+    "name": "Guovin · 国内IPv4",
+    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u",
+    "ok": true,
+    "channels": 473,
+    "latency_ms": 216,
+    "error": null
+  },
+  {
     "name": "YueChan · 港澳台海外",
     "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
     "ok": true,
-    "channels": 124,
-    "latency_ms": 58,
+    "channels": 90,
+    "latency_ms": 240,
     "error": null
   },
   {
@@ -12,31 +20,7 @@
     "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
     "ok": true,
     "channels": 120,
-    "latency_ms": 63,
-    "error": null
-  },
-  {
-    "name": "fanmingming · IPv6专用",
-    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
-    "ok": true,
-    "channels": 82,
-    "latency_ms": 64,
-    "error": null
-  },
-  {
-    "name": "Guovin · 国内IPv4",
-    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u",
-    "ok": true,
-    "channels": 473,
-    "latency_ms": 71,
-    "error": null
-  },
-  {
-    "name": "suxuang · 国内IPv4",
-    "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
-    "ok": true,
-    "channels": 1274,
-    "latency_ms": 80,
+    "latency_ms": 242,
     "error": null
   },
   {
@@ -44,7 +28,7 @@
     "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
     "ok": true,
     "channels": 1619,
-    "latency_ms": 88,
+    "latency_ms": 272,
     "error": null
   },
   {
@@ -52,7 +36,23 @@
     "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
     "ok": true,
     "channels": 164,
-    "latency_ms": 105,
+    "latency_ms": 280,
+    "error": null
+  },
+  {
+    "name": "suxuang · 国内IPv4",
+    "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
+    "ok": true,
+    "channels": 1274,
+    "latency_ms": 319,
+    "error": null
+  },
+  {
+    "name": "fanmingming · IPv6专用",
+    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
+    "ok": true,
+    "channels": 82,
+    "latency_ms": 324,
     "error": null
   }
 ]

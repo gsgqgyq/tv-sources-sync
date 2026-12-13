@@ -2,12 +2,12 @@
   "sites": [
     {
       "key": "fqzy_me_c2c8c3",
-      "name": "番茄资源站",
+      "name": "📱 番茄资源站",
       "api": "https://fqzy.me/api.php/provide/vod"
     },
     {
       "key": "cdn_dzzyapi_com_b876b3",
-      "name": "大众资源采集接口",
+      "name": "📱 大众资源采集接口",
       "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
     }
   ]

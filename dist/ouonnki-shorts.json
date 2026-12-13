@@ -1,13 +1,13 @@
 [
   {
     "id": "fqzy_me_c2c8c3",
-    "name": "番茄资源站",
+    "name": "📱 番茄资源站",
     "url": "https://fqzy.me/api.php/provide/vod",
     "isEnabled": true
   },
   {
     "id": "cdn_dzzyapi_com_b876b3",
-    "name": "大众资源采集接口",
+    "name": "📱 大众资源采集接口",
     "url": "https://cdn.dzzyapi.com/api.php/provide/vod",
     "isEnabled": true
   }
