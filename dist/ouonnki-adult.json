@@ -1,17 +1,5 @@
 [
   {
-    "id": "fhapi9_com_161440",
-    "name": "番号资源",
-    "url": "http://fhapi9.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "apilj_com_744ac8",
-    "name": "辣椒资源",
-    "url": "https://apilj.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "jkunzyapi_com_2a9adb",
     "name": "jkun资源",
     "url": "https://jkunzyapi.com/api.php/provide/vod",
@@ -24,33 +12,33 @@
     "isEnabled": true
   },
   {
-    "id": "dadiapi_com_1b44f5",
-    "name": "大地资源网络",
-    "url": "https://dadiapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "shayuapi_com_7c0657",
-    "name": "鲨鱼资源",
-    "url": "https://shayuapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "91md_me_7f9b3e",
-    "name": "麻豆视频",
-    "url": "https://91md.me/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "apiyutu_com_ccf2a7",
     "name": "玉兔资源",
     "url": "https://apiyutu.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
+    "id": "apilsbzy1_com_5b4e8d",
+    "name": "老色逼",
+    "url": "https://apilsbzy1.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_xiaojizy_live_b881ae",
+    "name": "小鸡资源",
+    "url": "https://api.xiaojizy.live/provide/vod",
+    "isEnabled": true
+  },
+  {
     "id": "api_ddapi_cc_6cb700",
     "name": "滴滴资源",
     "url": "https://api.ddapi.cc/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_douapi_cc_41bcff",
+    "name": "豆豆资源",
+    "url": "https://api.douapi.cc/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -66,33 +54,15 @@
     "isEnabled": true
   },
   {
-    "id": "hsckzy888_com_6168b7",
-    "name": "黄色资源啊啊",
-    "url": "https://hsckzy888.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "apilsbzy1_com_5b4e8d",
-    "name": "老色逼",
-    "url": "https://apilsbzy1.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "apidanaizi_com_0d15c1",
     "name": "大奶子",
     "url": "https://apidanaizi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
-    "id": "api_douapi_cc_41bcff",
-    "name": "豆豆资源",
-    "url": "https://api.douapi.cc/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "aosikazy_com_d0b2eb",
-    "name": "奥斯卡",
-    "url": "https://aosikazy.com/api.php/provide/vod",
+    "id": "hsckzy888_com_6168b7",
+    "name": "黄色资源啊啊",
+    "url": "https://hsckzy888.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -102,9 +72,39 @@
     "isEnabled": true
   },
   {
-    "id": "api_xiaojizy_live_b881ae",
-    "name": "小鸡资源",
-    "url": "https://api.xiaojizy.live/provide/vod",
+    "id": "91md_me_7f9b3e",
+    "name": "麻豆视频",
+    "url": "https://91md.me/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "fhapi9_com_161440",
+    "name": "番号资源",
+    "url": "http://fhapi9.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "apilj_com_744ac8",
+    "name": "辣椒资源",
+    "url": "https://apilj.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "aosikazy_com_d0b2eb",
+    "name": "奥斯卡",
+    "url": "https://aosikazy.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "shayuapi_com_7c0657",
+    "name": "鲨鱼资源",
+    "url": "https://shayuapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "dadiapi_com_1b44f5",
+    "name": "大地资源网络",
+    "url": "https://dadiapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -120,15 +120,51 @@
     "isEnabled": true
   },
   {
+    "id": "jyzyapi_com_f10f45",
+    "name": "金鹰资源3",
+    "url": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
+    "isEnabled": true
+  },
+  {
+    "id": "api_vnzyz_com_e75055",
+    "name": "越南资源站",
+    "url": "https://api.vnzyz.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "hsckzy_xyz_979dfd",
+    "name": "黄色仓库",
+    "url": "https://hsckzy.xyz/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "ckzy_me_84f41e",
+    "name": "CK资源",
+    "url": "https://ckzy.me/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
     "id": "hhzyapi_com_fad1ec",
     "name": "豪华资源",
     "url": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json",
     "isEnabled": true
   },
   {
-    "id": "jyzyapi_com_f10f45",
-    "name": "金鹰资源3",
-    "url": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
+    "id": "beiyong_slapibf_com_a6a466",
+    "name": "森林资源",
+    "url": "https://beiyong.slapibf.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_souavzy_vip_453748",
+    "name": "souav资源",
+    "url": "https://api.souavzy.vip/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "xingba222_com_a1d1f6",
+    "name": "杏吧资源",
+    "url": "https://xingba222.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -144,51 +180,15 @@
     "isEnabled": true
   },
   {
-    "id": "xingba222_com_a1d1f6",
-    "name": "杏吧资源",
-    "url": "https://xingba222.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "heiliaozyapi_com_596e2d",
     "name": "黑料资源站",
     "url": "https://heiliaozyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
-    "id": "hsckzy_xyz_979dfd",
-    "name": "黄色仓库",
-    "url": "https://hsckzy.xyz/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "www_heiliaozyapi_com_a56a24",
     "name": "黑料资源",
     "url": "https://www.heiliaozyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "beiyong_slapibf_com_a6a466",
-    "name": "森林资源",
-    "url": "https://beiyong.slapibf.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "ckzy_me_84f41e",
-    "name": "CK资源",
-    "url": "https://ckzy.me/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_vnzyz_com_e75055",
-    "name": "越南资源站",
-    "url": "https://api.vnzyz.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_souavzy_vip_453748",
-    "name": "souav资源",
-    "url": "https://api.souavzy.vip/api.php/provide/vod",
     "isEnabled": true
   }
 ]
