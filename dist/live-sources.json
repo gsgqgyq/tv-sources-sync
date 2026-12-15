@@ -1,34 +1,10 @@
 [
   {
-    "name": "fanmingming · IPv6专用",
-    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
-    "ok": true,
-    "channels": 82,
-    "latency_ms": 51,
-    "error": null
-  },
-  {
-    "name": "YueChan · 港澳台海外",
-    "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
-    "ok": true,
-    "channels": 90,
-    "latency_ms": 59,
-    "error": null
-  },
-  {
     "name": "IPTV-org · 中国大陆",
     "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
     "ok": true,
     "channels": 164,
-    "latency_ms": 102,
-    "error": null
-  },
-  {
-    "name": "Guovin · 全量(含IPv6)",
-    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
-    "ok": true,
-    "channels": 1619,
-    "latency_ms": 114,
+    "latency_ms": 30,
     "error": null
   },
   {
@@ -36,15 +12,7 @@
     "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
     "ok": true,
     "channels": 120,
-    "latency_ms": 254,
-    "error": null
-  },
-  {
-    "name": "suxuang · 国内IPv4",
-    "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
-    "ok": true,
-    "channels": 1274,
-    "latency_ms": 289,
+    "latency_ms": 34,
     "error": null
   },
   {
@@ -52,7 +20,39 @@
     "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u",
     "ok": true,
     "channels": 473,
-    "latency_ms": 323,
+    "latency_ms": 40,
+    "error": null
+  },
+  {
+    "name": "Guovin · 全量(含IPv6)",
+    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+    "ok": true,
+    "channels": 1619,
+    "latency_ms": 46,
+    "error": null
+  },
+  {
+    "name": "suxuang · 国内IPv4",
+    "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
+    "ok": true,
+    "channels": 1274,
+    "latency_ms": 52,
+    "error": null
+  },
+  {
+    "name": "fanmingming · IPv6专用",
+    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
+    "ok": true,
+    "channels": 82,
+    "latency_ms": 68,
+    "error": null
+  },
+  {
+    "name": "YueChan · 港澳台海外",
+    "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
+    "ok": true,
+    "channels": 90,
+    "latency_ms": 79,
     "error": null
   }
 ]

@@ -12,6 +12,12 @@
     "isEnabled": true
   },
   {
+    "id": "lovedan_net_2b7894",
+    "name": "📱 艾旦影视",
+    "url": "https://lovedan.net/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
     "id": "fqzy_me_c2c8c3",
     "name": "📱 番茄资源站",
     "url": "https://fqzy.me/api.php/provide/vod",
