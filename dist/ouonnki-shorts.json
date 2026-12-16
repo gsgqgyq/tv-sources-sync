@@ -1,20 +1,14 @@
 [
   {
-    "id": "api_ukuapi88_com_13b038",
-    "name": "📱 U酷影视",
-    "url": "https://api.ukuapi88.com/api.php/provide/vod",
+    "id": "www_iqiyizyapi_com_b6b3fe",
+    "name": "📱 iqiyi资源",
+    "url": "https://www.iqiyizyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
-    "id": "api_ukuapi_com_6db13f",
-    "name": "📱 U酷资源",
-    "url": "https://api.ukuapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "lovedan_net_2b7894",
-    "name": "📱 艾旦影视",
-    "url": "https://lovedan.net/api.php/provide/vod",
+    "id": "iqiyizyapi_com_db5eab",
+    "name": "📱 爱奇艺",
+    "url": "https://iqiyizyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
