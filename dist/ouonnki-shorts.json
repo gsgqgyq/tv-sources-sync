@@ -1,26 +1,8 @@
 [
   {
-    "id": "api_ukuapi88_com_13b038",
-    "name": "📱 U酷影视",
-    "url": "https://api.ukuapi88.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "360zyzz_com_426223",
-    "name": "📱 360 资源",
-    "url": "https://360zyzz.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_ukuapi_com_6db13f",
-    "name": "📱 U酷资源",
-    "url": "https://api.ukuapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "360zy_com_681a4e",
-    "name": "📱 360资源",
-    "url": "https://360zy.com/api.php/provide/vod",
+    "id": "fqzy_me_c2c8c3",
+    "name": "📱 番茄资源站",
+    "url": "https://fqzy.me/api.php/provide/vod",
     "isEnabled": true
   },
   {
