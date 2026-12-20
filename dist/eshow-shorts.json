@@ -1,15 +1,15 @@
 {
   "sites": [
     {
-      "key": "jipinvip1_com_bd37b0",
-      "name": "📱 新极品资源站",
-      "api": "https://jipinvip1.com/api.php/provide/vod",
+      "key": "bfzyapi_com_63feeb",
+      "name": "📱 暴风资源",
+      "api": "https://bfzyapi.com/api.php/provide/vod",
       "ad_tier": "noburn"
     },
     {
-      "key": "iqiyizyapi_com_db5eab",
-      "name": "📱 爱奇艺",
-      "api": "https://iqiyizyapi.com/api.php/provide/vod"
+      "key": "cj_lzcaiji_com_f87387",
+      "name": "📱 量子资源",
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod"
     },
     {
       "key": "fqzy_me_c2c8c3",

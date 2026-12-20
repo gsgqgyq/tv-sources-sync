@@ -1,10 +1,10 @@
 [
   {
-    "name": "YueChan · 港澳台海外",
-    "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
+    "name": "fanmingming · IPv6专用",
+    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
     "ok": true,
-    "channels": 100,
-    "latency_ms": 165,
+    "channels": 82,
+    "latency_ms": 12,
     "error": null
   },
   {
@@ -12,15 +12,15 @@
     "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
     "ok": true,
     "channels": 164,
-    "latency_ms": 171,
+    "latency_ms": 19,
     "error": null
   },
   {
-    "name": "fanmingming · IPv6专用",
-    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
+    "name": "YueChan · 港澳台海外",
+    "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
     "ok": true,
-    "channels": 82,
-    "latency_ms": 176,
+    "channels": 100,
+    "latency_ms": 37,
     "error": null
   },
   {
@@ -28,23 +28,7 @@
     "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
     "ok": true,
     "channels": 122,
-    "latency_ms": 178,
-    "error": null
-  },
-  {
-    "name": "Guovin · 国内IPv4",
-    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u",
-    "ok": true,
-    "channels": 473,
-    "latency_ms": 189,
-    "error": null
-  },
-  {
-    "name": "suxuang · 国内IPv4",
-    "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
-    "ok": true,
-    "channels": 1274,
-    "latency_ms": 213,
+    "latency_ms": 125,
     "error": null
   },
   {
@@ -52,7 +36,23 @@
     "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
     "ok": true,
     "channels": 1619,
-    "latency_ms": 216,
+    "latency_ms": 137,
+    "error": null
+  },
+  {
+    "name": "Guovin · 国内IPv4",
+    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u",
+    "ok": true,
+    "channels": 473,
+    "latency_ms": 301,
+    "error": null
+  },
+  {
+    "name": "suxuang · 国内IPv4",
+    "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
+    "ok": true,
+    "channels": 1274,
+    "latency_ms": 313,
     "error": null
   }
 ]

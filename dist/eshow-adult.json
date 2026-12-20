@@ -1,44 +1,9 @@
 {
   "sites": [
     {
-      "key": "apilj_com_744ac8",
-      "name": "🔞 辣椒资源",
-      "api": "https://apilj.com/api.php/provide/vod"
-    },
-    {
       "key": "155api_com_e9e7c3",
       "name": "🔞 155资源",
       "api": "https://155api.com/api.php/provide/vod"
-    },
-    {
-      "key": "jkunzyapi_com_2a9adb",
-      "name": "🔞 jkun资源",
-      "api": "https://jkunzyapi.com/api.php/provide/vod"
-    },
-    {
-      "key": "lbapi9_com_df75d7",
-      "name": "🔞 乐播资源",
-      "api": "https://lbapi9.com/api.php/provide/vod"
-    },
-    {
-      "key": "shayuapi_com_7c0657",
-      "name": "🔞 鲨鱼资源",
-      "api": "https://shayuapi.com/api.php/provide/vod"
-    },
-    {
-      "key": "dadiapi_com_1b44f5",
-      "name": "🔞 大地资源网络",
-      "api": "https://dadiapi.com/api.php/provide/vod"
-    },
-    {
-      "key": "apiyutu_com_ccf2a7",
-      "name": "🔞 玉兔资源",
-      "api": "https://apiyutu.com/api.php/provide/vod"
-    },
-    {
-      "key": "hsckzy888_com_6168b7",
-      "name": "🔞 黄色资源啊啊",
-      "api": "https://hsckzy888.com/api.php/provide/vod"
     },
     {
       "key": "apilsbzy1_com_5b4e8d",
@@ -46,19 +11,34 @@
       "api": "https://apilsbzy1.com/api.php/provide/vod"
     },
     {
-      "key": "91md_me_7f9b3e",
-      "name": "🔞 麻豆视频",
-      "api": "https://91md.me/api.php/provide/vod"
+      "key": "apiyutu_com_ccf2a7",
+      "name": "🔞 玉兔资源",
+      "api": "https://apiyutu.com/api.php/provide/vod"
     },
     {
-      "key": "api_douapi_cc_41bcff",
-      "name": "🔞 豆豆资源",
-      "api": "https://api.douapi.cc/api.php/provide/vod"
+      "key": "jkunzyapi_com_2a9adb",
+      "name": "🔞 jkun资源",
+      "api": "https://jkunzyapi.com/api.php/provide/vod"
     },
     {
       "key": "api_ddapi_cc_6cb700",
       "name": "🔞 滴滴资源",
       "api": "https://api.ddapi.cc/api.php/provide/vod"
+    },
+    {
+      "key": "91md_me_7f9b3e",
+      "name": "🔞 麻豆视频",
+      "api": "https://91md.me/api.php/provide/vod"
+    },
+    {
+      "key": "api_xiaojizy_live_b881ae",
+      "name": "🔞 小鸡资源",
+      "api": "https://api.xiaojizy.live/provide/vod"
+    },
+    {
+      "key": "api_douapi_cc_41bcff",
+      "name": "🔞 豆豆资源",
+      "api": "https://api.douapi.cc/api.php/provide/vod"
     },
     {
       "key": "slapibf_com_9fe117",
@@ -76,14 +56,9 @@
       "api": "https://aosikazy.com/api.php/provide/vod"
     },
     {
-      "key": "api_xiaojizy_live_b881ae",
-      "name": "🔞 小鸡资源",
-      "api": "https://api.xiaojizy.live/provide/vod"
-    },
-    {
-      "key": "naixxzy_com_a32d77",
-      "name": "🔞 奶香资源",
-      "api": "https://naixxzy.com/api.php/provide/vod"
+      "key": "lbapi9_com_df75d7",
+      "name": "🔞 乐播资源",
+      "api": "https://lbapi9.com/api.php/provide/vod"
     },
     {
       "key": "www_jingpinx_com_4860ae",
@@ -91,14 +66,59 @@
       "api": "https://www.jingpinx.com/api.php/provide/vod"
     },
     {
+      "key": "hsckzy888_com_6168b7",
+      "name": "🔞 黄色资源啊啊",
+      "api": "https://hsckzy888.com/api.php/provide/vod"
+    },
+    {
+      "key": "apilj_com_744ac8",
+      "name": "🔞 辣椒资源",
+      "api": "https://apilj.com/api.php/provide/vod"
+    },
+    {
       "key": "thzy1_me_8d823a",
       "name": "🔞 桃花资源",
       "api": "https://thzy1.me/api.php/provide/vod"
     },
     {
+      "key": "dadiapi_com_1b44f5",
+      "name": "🔞 大地资源网络",
+      "api": "https://dadiapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "shayuapi_com_7c0657",
+      "name": "🔞 鲨鱼资源",
+      "api": "https://shayuapi.com/api.php/provide/vod"
+    },
+    {
+      "key": "naixxzy_com_a32d77",
+      "name": "🔞 奶香资源",
+      "api": "https://naixxzy.com/api.php/provide/vod"
+    },
+    {
+      "key": "ckzy_me_84f41e",
+      "name": "🔞 CK-资源",
+      "api": "https://ckzy.me/api.php/provide/vod"
+    },
+    {
+      "key": "www_ckzy1_com_bdaa06",
+      "name": "🔞 CK资源",
+      "api": "https://www.ckzy1.com/api.php/provide/vod"
+    },
+    {
       "key": "hhzyapi_com_fad1ec",
       "name": "🔞 豪华资源",
       "api": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json"
+    },
+    {
+      "key": "beiyong_slapibf_com_a6a466",
+      "name": "🔞 森林资源",
+      "api": "https://beiyong.slapibf.com/api.php/provide/vod"
+    },
+    {
+      "key": "api_vnzyz_com_e75055",
+      "name": "🔞 越南资源站",
+      "api": "https://api.vnzyz.com/api.php/provide/vod"
     },
     {
       "key": "xingba111_com_6e6983",
@@ -111,34 +131,14 @@
       "api": "https://json.xingba222.com/api.php/provide/vod"
     },
     {
-      "key": "heiliaozyapi_com_596e2d",
-      "name": "🔞 黑料资源站",
-      "api": "https://heiliaozyapi.com/api.php/provide/vod"
-    },
-    {
-      "key": "ckzy_me_84f41e",
-      "name": "🔞 CK-资源",
-      "api": "https://ckzy.me/api.php/provide/vod"
-    },
-    {
       "key": "hsckzy_xyz_979dfd",
       "name": "🔞 黄色仓库",
       "api": "https://hsckzy.xyz/api.php/provide/vod"
     },
     {
-      "key": "www_ckzy1_com_bdaa06",
-      "name": "🔞 CK资源",
-      "api": "https://www.ckzy1.com/api.php/provide/vod"
-    },
-    {
-      "key": "beiyong_slapibf_com_a6a466",
-      "name": "🔞 森林资源",
-      "api": "https://beiyong.slapibf.com/api.php/provide/vod"
-    },
-    {
-      "key": "api_vnzyz_com_e75055",
-      "name": "🔞 越南资源站",
-      "api": "https://api.vnzyz.com/api.php/provide/vod"
+      "key": "heiliaozyapi_com_596e2d",
+      "name": "🔞 黑料资源站",
+      "api": "https://heiliaozyapi.com/api.php/provide/vod"
     },
     {
       "key": "fhapi9_com_161440",
