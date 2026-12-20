@@ -1,26 +1,10 @@
 [
   {
-    "name": "fanmingming · IPv6专用",
-    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
+    "name": "YueChan · 港澳台海外",
+    "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
     "ok": true,
-    "channels": 82,
-    "latency_ms": 31,
-    "error": null
-  },
-  {
-    "name": "Guovin · 国内IPv4",
-    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u",
-    "ok": true,
-    "channels": 473,
-    "latency_ms": 32,
-    "error": null
-  },
-  {
-    "name": "aptv · 综合直播",
-    "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
-    "ok": true,
-    "channels": 122,
-    "latency_ms": 34,
+    "channels": 100,
+    "latency_ms": 165,
     "error": null
   },
   {
@@ -28,15 +12,31 @@
     "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
     "ok": true,
     "channels": 164,
-    "latency_ms": 42,
+    "latency_ms": 171,
     "error": null
   },
   {
-    "name": "Guovin · 全量(含IPv6)",
-    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+    "name": "fanmingming · IPv6专用",
+    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
     "ok": true,
-    "channels": 1619,
-    "latency_ms": 43,
+    "channels": 82,
+    "latency_ms": 176,
+    "error": null
+  },
+  {
+    "name": "aptv · 综合直播",
+    "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
+    "ok": true,
+    "channels": 122,
+    "latency_ms": 178,
+    "error": null
+  },
+  {
+    "name": "Guovin · 国内IPv4",
+    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u",
+    "ok": true,
+    "channels": 473,
+    "latency_ms": 189,
     "error": null
   },
   {
@@ -44,15 +44,15 @@
     "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
     "ok": true,
     "channels": 1274,
-    "latency_ms": 43,
+    "latency_ms": 213,
     "error": null
   },
   {
-    "name": "YueChan · 港澳台海外",
-    "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
+    "name": "Guovin · 全量(含IPv6)",
+    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
     "ok": true,
-    "channels": 100,
-    "latency_ms": 58,
+    "channels": 1619,
+    "latency_ms": 216,
     "error": null
   }
 ]

@@ -1,24 +1,20 @@
 {
   "sites": [
     {
-      "key": "api_ukuapi88_com_13b038",
-      "name": "📱 U酷影视",
-      "api": "https://api.ukuapi88.com/api.php/provide/vod"
+      "key": "jipinvip1_com_bd37b0",
+      "name": "📱 新极品资源站",
+      "api": "https://jipinvip1.com/api.php/provide/vod",
+      "ad_tier": "noburn"
     },
     {
-      "key": "api_ukuapi_com_6db13f",
-      "name": "📱 U酷资源",
-      "api": "https://api.ukuapi.com/api.php/provide/vod"
+      "key": "iqiyizyapi_com_db5eab",
+      "name": "📱 爱奇艺",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod"
     },
     {
       "key": "fqzy_me_c2c8c3",
       "name": "📱 番茄资源站",
       "api": "https://fqzy.me/api.php/provide/vod"
-    },
-    {
-      "key": "cdn_dzzyapi_com_b876b3",
-      "name": "📱 大众资源采集接口",
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod"
     }
   ]
 }

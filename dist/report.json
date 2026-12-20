@@ -1,13 +1,13 @@
 {
-  "updated_at_utc": "2026-12-19T23:19:46Z",
+  "updated_at_utc": "2026-12-20T12:31:11Z",
   "upstreams": {
     "smallmain_full": {
       "ok": true,
-      "count": 66
+      "count": 62
     },
     "smallmain_full18": {
       "ok": true,
-      "count": 93
+      "count": 88
     },
     "rss1126": {
       "ok": true,
@@ -17,90 +17,95 @@
     "ziyuanzhan": {
       "ok": true,
       "count": 62
+    },
+    "curated": {
+      "ok": true,
+      "count": 1
     }
   },
   "stats": {
-    "total_tested": 125,
+    "total_tested": 121,
     "working": 106,
-    "failed": 19,
-    "sfw_lite": 35,
-    "sfw_movies": 70,
-    "shorts": 4,
-    "sfw_full": 74,
-    "adult": 32,
-    "full_plus18": 106,
+    "failed": 15,
+    "deduped_mirrors_dropped": 33,
+    "sfw_lite": 34,
+    "sfw_movies": 34,
+    "shorts": 3,
+    "sfw_full": 37,
+    "adult": 29,
+    "full_plus18": 66,
     "live_ok": 7
   },
   "top_10_fastest_sfw": [
     {
       "name": "暴风资源",
       "url": "https://bfzyapi.com/api.php/provide/vod",
-      "latency_ms": 546,
+      "latency_ms": 354,
       "no_ad": true,
-      "total": 176386
-    },
-    {
-      "name": "新极品资源站",
-      "url": "https://jipinvip1.com/api.php/provide/vod",
-      "latency_ms": 477,
-      "no_ad": true,
-      "total": 77528
+      "total": 176398
     },
     {
       "name": "豪华资源站",
       "url": "https://haohuazy.com/api.php/provide/vod",
-      "latency_ms": 1339,
+      "latency_ms": 264,
       "no_ad": true,
-      "total": 120467
+      "total": 120551
     },
     {
-      "name": "金鹰资源采集网",
-      "url": "https://jyzyapi.com/provide/vod",
-      "latency_ms": 38,
-      "no_ad": false,
-      "total": 121363
-    },
-    {
-      "name": "索尼资源",
-      "url": "https://suoniapi.com/api.php/provide/vod",
-      "latency_ms": 91,
-      "no_ad": false,
-      "total": 151551
-    },
-    {
-      "name": "最大资源",
-      "url": "https://api.zuidapi.com/api.php/provide/vod",
-      "latency_ms": 97,
-      "no_ad": false,
-      "total": 127327
+      "name": "电影天堂CMS",
+      "url": "https://api.dyttcj.com/api.php/provide/vod",
+      "latency_ms": 1395,
+      "no_ad": true,
+      "total": 85724
     },
     {
       "name": "虎牙资源",
       "url": "https://www.huyaapi.com/api.php/provide/vod/at/json",
-      "latency_ms": 133,
+      "latency_ms": 180,
       "no_ad": false,
-      "total": 120302
+      "total": 120385
     },
     {
       "name": "金鹰资源",
       "url": "https://jyzyapi.com/api.php/provide/vod",
-      "latency_ms": 158,
+      "latency_ms": 198,
       "no_ad": false,
-      "total": 121363
+      "total": 121446
+    },
+    {
+      "name": "wujinapi无尽",
+      "url": "https://api.wujinapi.cc/api.php/provide/vod",
+      "latency_ms": 203,
+      "no_ad": false,
+      "total": 127801
+    },
+    {
+      "name": "速播资源",
+      "url": "https://subocj.com/api.php/provide/vod",
+      "latency_ms": 203,
+      "no_ad": false,
+      "total": 121383
+    },
+    {
+      "name": "极速资源",
+      "url": "https://jszyapi.com/api.php/provide/vod",
+      "latency_ms": 242,
+      "no_ad": false,
+      "total": 119793
     },
     {
       "name": "红牛资源",
       "url": "https://www.hongniuzy2.com/api.php/provide/vod",
-      "latency_ms": 165,
+      "latency_ms": 243,
       "no_ad": false,
-      "total": 120785
+      "total": 120869
     },
     {
-      "name": "光速资源",
-      "url": "https://api.guangsuapi.com/api.php/provide/vod",
-      "latency_ms": 184,
+      "name": "索尼资源",
+      "url": "https://suoniapi.com/api.php/provide/vod",
+      "latency_ms": 253,
       "no_ad": false,
-      "total": 121380
+      "total": 151596
     }
   ],
   "failed_endpoints": [
@@ -116,42 +121,16 @@
       ]
     },
     {
-      "name": "优质资源库",
-      "url": "https://api.1080zyku.com/inc/api.php/provide/vod",
-      "error": "xml_or_html",
+      "name": "豆瓣资源站",
+      "url": "https://dbzy.tv/api.php/provide/vod",
+      "error": "URLError",
       "upstreams": [
-        "smallmain_full",
-        "smallmain_full18"
-      ]
-    },
-    {
-      "name": "宝片资源",
-      "url": "https://zpsps.com/api.php/provide/vod",
-      "error": "xml_or_html",
-      "upstreams": [
-        "smallmain_full",
-        "smallmain_full18"
+        "ziyuanzhan"
       ]
     },
     {
       "name": "飘零影院资源站",
       "url": "https://p2100.net/api.php/provide/vod",
-      "error": "HTTP_403",
-      "upstreams": [
-        "ziyuanzhan"
-      ]
-    },
-    {
-      "name": "细胞网资源站",
-      "url": "https://www.xxibaozyw.com/api.php/provide/vod",
-      "error": "xml_or_html",
-      "upstreams": [
-        "ziyuanzhan"
-      ]
-    },
-    {
-      "name": "香蕉资源站",
-      "url": "https://www.xiangjiaozyw.com/api.php/provide/vod",
       "error": "xml_or_html",
       "upstreams": [
         "ziyuanzhan"
@@ -166,8 +145,8 @@
       ]
     },
     {
-      "name": "湿乐园资源站",
-      "url": "https://xxavs.com/api.php/provide/vod",
+      "name": "大地资源站",
+      "url": "https://dadiapi.com/api.php",
       "error": "xml_or_html",
       "upstreams": [
         "ziyuanzhan"
@@ -182,40 +161,16 @@
       ]
     },
     {
-      "name": "豆瓣资源站",
-      "url": "https://dbzy.tv/api.php/provide/vod",
-      "error": "URLError",
+      "name": "美少女资源站",
+      "url": "https://www.msnii.com/api/json.php",
+      "error": "HTTP_429",
       "upstreams": [
         "ziyuanzhan"
-      ]
-    },
-    {
-      "name": "魔都动漫",
-      "url": "https://caiji.moduapi.cc/api.php/provide/vod/from/mdm3u8",
-      "error": "empty_list",
-      "upstreams": [
-        "rss1126"
       ]
     },
     {
       "name": "黄av资源站",
       "url": "https://www.pgxdy.com/api/json.php",
-      "error": "HTTP_429",
-      "upstreams": [
-        "ziyuanzhan"
-      ]
-    },
-    {
-      "name": "白嫖资源站",
-      "url": "https://www.kxgav.com/api/json.php",
-      "error": "HTTP_429",
-      "upstreams": [
-        "ziyuanzhan"
-      ]
-    },
-    {
-      "name": "美少女资源站",
-      "url": "https://www.msnii.com/api/json.php",
       "error": "HTTP_429",
       "upstreams": [
         "ziyuanzhan"
@@ -238,29 +193,43 @@
       ]
     },
     {
-      "name": "大地资源站",
-      "url": "https://dadiapi.com/api.php",
+      "name": "细胞网资源站",
+      "url": "https://www.xxibaozyw.com/api.php/provide/vod",
       "error": "xml_or_html",
       "upstreams": [
         "ziyuanzhan"
       ]
     },
     {
-      "name": "乐活影视",
-      "url": "https://lehootv.com/api.php/provide/vod",
+      "name": "湿乐园资源站",
+      "url": "https://xxavs.com/api.php/provide/vod",
       "error": "xml_or_html",
       "upstreams": [
-        "smallmain_full",
-        "smallmain_full18"
+        "ziyuanzhan"
       ]
     },
     {
-      "name": "华为吧资源",
-      "url": "https://hw8.live/api.php/provide/vod",
-      "error": "URLError",
+      "name": "魔都动漫",
+      "url": "https://caiji.moduapi.cc/api.php/provide/vod/from/mdm3u8",
+      "error": "empty_list",
       "upstreams": [
-        "smallmain_full",
-        "smallmain_full18"
+        "rss1126"
+      ]
+    },
+    {
+      "name": "香蕉资源站",
+      "url": "https://www.xiangjiaozyw.com/api.php/provide/vod",
+      "error": "xml_or_html",
+      "upstreams": [
+        "ziyuanzhan"
+      ]
+    },
+    {
+      "name": "白嫖资源站",
+      "url": "https://www.kxgav.com/api/json.php",
+      "error": "HTTP_429",
+      "upstreams": [
+        "ziyuanzhan"
       ]
     }
   ]

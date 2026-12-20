@@ -31,6 +31,54 @@ UPSTREAMS = {
     "ziyuanzhan": "https://raw.githubusercontent.com/mylazily/ziyuanzhan/main/docs/data/online.json",
 }
 
+EXTRA_CURATED_CMS = [
+    ("电影天堂CMS", "https://api.dyttcj.com/api.php/provide/vod", False, False, True),
+]
+
+PROVIDER_FAMILIES = [
+    ("jyzyapi", "provider:jinying"),
+    ("jinyingzy", "provider:jinying"),
+    ("wujinapi", "provider:wujin"),
+    ("hongniuzy", "provider:hongniu"),
+    ("ffzyapi", "provider:feifan"),
+    ("ffzy5", "provider:feifan"),
+    ("ffzy.tv", "provider:feifan"),
+    ("huyaapi", "provider:huya"),
+    ("huyazy", "provider:huya"),
+    ("mujiziyuan", "provider:muji"),
+    ("mdzyapi", "provider:modu"),
+    ("moduapi", "provider:modu"),
+    ("haohuazy", "provider:haohua"),
+    ("hhzyapi", "provider:haohua"),
+    ("suoniapi", "provider:suoni"),
+    ("suonizy", "provider:suoni"),
+    ("zuidapi", "provider:zuida"),
+    ("zuidazy", "provider:zuida"),
+    ("guangsuapi", "provider:guangsu"),
+    ("ikunzyapi", "provider:ikun"),
+    ("tyyszy", "provider:tianya"),
+    ("sdzyapi", "provider:shandian"),
+    ("yhzy", "provider:yinghua"),
+    ("apiyhzy", "provider:yinghua"),
+    ("360zy", "provider:360"),
+    ("subocaiji", "provider:subo"),
+    ("subocj", "provider:subo"),
+    ("lziapi", "provider:liangzi"),
+    ("lzcaiji", "provider:liangzi"),
+    ("lzzyapi", "provider:liangzi"),
+    ("iqiyizyapi", "provider:iqiyi"),
+    ("maotaizy", "provider:maotai"),
+    ("mtzy5", "provider:maotai"),
+    ("1080zyku", "provider:1080zyku"),
+    ("ukuapi", "provider:uku"),
+    ("bfzyapi", "provider:baofeng"),
+    ("apibfzy", "provider:baofeng"),
+    ("dyttzyapi", "provider:dytt"),
+    ("dyttcj", "provider:dytt"),
+]
+
+MIRROR_SUBDOMAIN_RE = re.compile(r"^(?:www|api|cj|m3u8|cdn|xsd|yonghu|json02|json)\.")
+
 LITE_COUNT = 35
 MAX_WORKERS = 24
 VOD_TIMEOUT = 10
@@ -50,7 +98,8 @@ ADULT_KEYWORDS = [
     "155资源", "91麻豆", "老鸭", "色窝", "日日", "羞羞", "污污", "黄色", "黑料",
 ]
 
-SHORTS_KEYWORDS = ["短剧", "爽剧", "微短剧"]
+SHORTS_KEYWORDS = ["短剧", "爽剧", "微短剧", "漫剧"]
+FOURK_KEYWORDS = ["4K", "4k", "蓝光"]
 ANIME_KEYWORDS = ["动漫", "番剧", "二次元", "樱花", "魔都动漫"]
 TV_PLATFORM_KEYWORDS = ["点播", "爱奇艺", "iqiyi", "优酷", "U酷", "360", "新浪", "虎牙", "电视", "TV", "腾讯", "芒果", "搜狐"]
 
@@ -82,6 +131,50 @@ def url_dedup_key(url: str) -> str:
     return f"{p.netloc.lower()}{p.path.rstrip('/').lower()}"
 
 
+def provider_group_key(url: str) -> str:
+    """Canonical provider/brand key to collapse mirror domains and /from/ variants."""
+    p = urllib.parse.urlsplit(url)
+    host = (p.hostname or p.netloc or "").lower()
+    for token, canon in PROVIDER_FAMILIES:
+        if token in host:
+            return canon
+    stripped = host
+    while True:
+        nxt = MIRROR_SUBDOMAIN_RE.sub("", stripped)
+        if nxt == stripped:
+            break
+        stripped = nxt
+    return stripped or host
+
+
+def dedup_working_by_provider(records: list) -> tuple:
+    """Keep the single highest-ranked endpoint per provider/brand."""
+    seen = set()
+    kept = []
+    dropped = 0
+    for rec in records:
+        gk = provider_group_key(rec["url"])
+        if gk in seen:
+            dropped += 1
+            continue
+        seen.add(gk)
+        kept.append(rec)
+    return kept, dropped
+
+
+def is_fresh_record(rec: dict, max_age_days: int = 90) -> bool:
+    raw_time = (rec.get("latest_time") or "").strip()
+    if not raw_time:
+        return True
+    date_part = raw_time[:10]
+    try:
+        dt = datetime.strptime(date_part, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        age = (datetime.now(timezone.utc) - dt).days
+        return age <= max_age_days
+    except Exception:
+        return True
+
+
 def clean_name(name: str) -> str:
     s = (name or "").strip()
     # Strip decorative leading emojis/prefixes for consistent category tagging
@@ -96,6 +189,8 @@ def format_display_name(rec: dict) -> str:
         return f"🔞 {base}"
     if rec.get("is_shorts"):
         return f"📱 {base}"
+    if any(k in base for k in FOURK_KEYWORDS):
+        return f"💎 {base}"
     if rec.get("is_anime") or any(k.lower() in base.lower() for k in ANIME_KEYWORDS):
         return f"🎌 {base}"
     if rec.get("no_ad") or any(k in base for k in ["无广", "无水印", "纯净", "极品"]):
@@ -231,6 +326,13 @@ def collect_sources():
     except Exception as e:
         upstream_status["ziyuanzhan"] = {"ok": False, "error": str(e)}
 
+    # 5. Curated verified live CMS seeds
+    curated_cnt = 0
+    for name, api, is_adult, is_shorts, no_ad in EXTRA_CURATED_CMS:
+        upsert(api, name, "curated", is_adult=is_adult, is_shorts=is_shorts, no_ad=no_ad)
+        curated_cnt += 1
+    upstream_status["curated"] = {"ok": True, "count": curated_cnt}
+
     return list(merged.values()), live_candidates, upstream_status
 
 
@@ -277,9 +379,9 @@ def test_vod(rec: dict) -> dict:
                     if not out["is_shorts"]:
                         short_hits = sum(
                             1 for it in sample
-                            if "短剧" in str(it.get("type_name", "")) or "短剧" in str(it.get("vod_name", ""))
+                            if any(k in str(it.get("type_name", "")) or k in str(it.get("vod_name", "")) for k in ("短剧", "漫剧"))
                         )
-                        if short_hits / len(sample) >= 0.7:
+                        if short_hits / len(sample) >= 0.8:
                             out["is_shorts"] = True
                     anime_hits = sum(
                         1 for it in sample
@@ -321,11 +423,12 @@ def quality_sort_key(rec: dict):
     now_ym = datetime.now(timezone.utc).strftime("%Y-%m")
     is_fresh = 0 if (rec.get("latest_time") or "").startswith(now_ym) else 1
     has_m3u8 = 0 if rec.get("has_m3u8") else 1
+    is_https = 0 if (rec.get("url") or "").startswith("https://") else 1
     no_ad = 0 if rec.get("no_ad") else 1
     # Prefer sources endorsed by multiple upstreams
     multi_src = 0 if len(rec.get("upstreams") or []) >= 2 else 1
     lat = rec.get("latency_ms") if rec.get("latency_ms") is not None else 99999
-    return (has_m3u8, is_fresh, no_ad, multi_src, lat)
+    return (has_m3u8, is_fresh, is_https, no_ad, multi_src, lat)
 
 
 def to_eshow_db(records: list) -> dict:
@@ -390,9 +493,18 @@ def main():
         print(f"ERROR: Only {len(working)} working sources found — aborting to protect existing dist/.", file=sys.stderr)
         sys.exit(1)
 
-    sfw_movies = sorted([r for r in working if not r["is_adult"] and not r["is_shorts"]], key=quality_sort_key)
-    shorts = sorted([r for r in working if not r["is_adult"] and r["is_shorts"]], key=quality_sort_key)
-    adult = sorted([r for r in working if r["is_adult"]], key=quality_sort_key)
+    sfw_candidates = [
+        r for r in working
+        if not r["is_adult"] and r.get("has_m3u8") and is_fresh_record(r, 90)
+    ]
+    sfw_movies_raw = sorted([r for r in sfw_candidates if not r["is_shorts"]], key=quality_sort_key)
+    shorts_raw = sorted([r for r in sfw_candidates if r["is_shorts"]], key=quality_sort_key)
+    adult_raw = sorted([r for r in working if r["is_adult"]], key=quality_sort_key)
+
+    sfw_movies, dropped_movies = dedup_working_by_provider(sfw_movies_raw)
+    shorts, dropped_shorts = dedup_working_by_provider(shorts_raw)
+    adult, dropped_adult = dedup_working_by_provider(adult_raw)
+    deduped_mirrors_dropped = dropped_movies + dropped_shorts + dropped_adult
 
     # Full SFW includes general VOD + shorts; lite is top N fastest high-quality general VOD
     sfw_full = sfw_movies + shorts
@@ -432,6 +544,7 @@ def main():
             "total_tested": len(tested),
             "working": len(working),
             "failed": len(failed),
+            "deduped_mirrors_dropped": deduped_mirrors_dropped,
             "sfw_lite": len(sfw_lite),
             "sfw_movies": len(sfw_movies),
             "shorts": len(shorts),
