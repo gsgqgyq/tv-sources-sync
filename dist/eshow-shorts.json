@@ -1,20 +1,23 @@
 {
   "sites": [
     {
-      "key": "bfzyapi_com_63feeb",
-      "name": "📱 暴风资源",
-      "api": "https://bfzyapi.com/api.php/provide/vod",
-      "ad_tier": "noburn"
-    },
-    {
-      "key": "cj_lzcaiji_com_f87387",
-      "name": "📱 量子资源",
-      "api": "https://cj.lzcaiji.com/api.php/provide/vod"
+      "key": "jipinvip1_com_bd37b0",
+      "name": "📱 新极品资源站",
+      "api": "https://jipinvip1.com/api.php/provide/vod",
+      "ad_tier": "noburn",
+      "profile": {
+        "tier": "noburn",
+        "res": "720p"
+      }
     },
     {
       "key": "fqzy_me_c2c8c3",
       "name": "📱 番茄资源站",
-      "api": "https://fqzy.me/api.php/provide/vod"
+      "api": "https://fqzy.me/api.php/provide/vod",
+      "ad_tier": "unknown",
+      "profile": {
+        "tier": "unknown"
+      }
     }
   ]
 }

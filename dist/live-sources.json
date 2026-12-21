@@ -1,18 +1,18 @@
 [
   {
-    "name": "fanmingming · IPv6专用",
-    "url": "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv/m3u/ipv6.m3u",
-    "ok": true,
-    "channels": 82,
-    "latency_ms": 12,
-    "error": null
-  },
-  {
     "name": "IPTV-org · 中国大陆",
     "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
     "ok": true,
     "channels": 164,
-    "latency_ms": 19,
+    "latency_ms": 157,
+    "error": null
+  },
+  {
+    "name": "YueChan · 港澳台海外",
+    "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
+    "ok": true,
+    "channels": 82,
+    "latency_ms": 180,
     "error": null
   },
   {
@@ -20,23 +20,7 @@
     "url": "https://cdn.jsdelivr.net/gh/YueChan/Live@main/GNTV.m3u",
     "ok": true,
     "channels": 100,
-    "latency_ms": 37,
-    "error": null
-  },
-  {
-    "name": "aptv · 综合直播",
-    "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
-    "ok": true,
-    "channels": 122,
-    "latency_ms": 125,
-    "error": null
-  },
-  {
-    "name": "Guovin · 全量(含IPv6)",
-    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
-    "ok": true,
-    "channels": 1619,
-    "latency_ms": 137,
+    "latency_ms": 196,
     "error": null
   },
   {
@@ -44,7 +28,23 @@
     "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/ipv4/result.m3u",
     "ok": true,
     "channels": 473,
-    "latency_ms": 301,
+    "latency_ms": 217,
+    "error": null
+  },
+  {
+    "name": "aptv · 综合直播",
+    "url": "https://cdn.jsdelivr.net/gh/Kimentanm/aptv@master/m3u/iptv.m3u",
+    "ok": true,
+    "channels": 122,
+    "latency_ms": 220,
+    "error": null
+  },
+  {
+    "name": "Guovin · 全量(含IPv6)",
+    "url": "https://cdn.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+    "ok": true,
+    "channels": 1619,
+    "latency_ms": 227,
     "error": null
   },
   {
@@ -52,7 +52,7 @@
     "url": "https://cdn.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
     "ok": true,
     "channels": 1274,
-    "latency_ms": 313,
+    "latency_ms": 228,
     "error": null
   }
 ]
