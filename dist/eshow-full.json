@@ -34,11 +34,6 @@
       }
     },
     {
-      "key": "yonghu_ffzyapi8_com_ac71a2",
-      "name": "✨ 无广1线 (非凡)",
-      "api": "https://yonghu.ffzyapi8.com/api.php/provide/vod/from/ffm3u8/at/json"
-    },
-    {
       "key": "taopianapi_com_d9f39e",
       "name": "🎬 淘片资源",
       "api": "https://taopianapi.com/cjapi/mc10/vod/json.html",
@@ -133,9 +128,9 @@
       }
     },
     {
-      "key": "jyzyapi_com_0b70e6",
-      "name": "🎬 金鹰资源采集网",
-      "api": "https://jyzyapi.com/provide/vod",
+      "key": "jyzyapi_com_2ad9c5",
+      "name": "🎬 金鹰资源",
+      "api": "https://jyzyapi.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -153,9 +148,9 @@
       }
     },
     {
-      "key": "www_huyaapi_com_0a7f01",
+      "key": "www_huyaapi_com_27bc68",
       "name": "📺 虎牙资源",
-      "api": "https://www.huyaapi.com/api.php/provide/vod/at/json",
+      "api": "https://www.huyaapi.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -183,9 +178,9 @@
       }
     },
     {
-      "key": "iqiyizyapi_com_db5eab",
-      "name": "📺 爱奇艺",
-      "api": "https://iqiyizyapi.com/api.php/provide/vod",
+      "key": "www_iqiyizyapi_com_b6b3fe",
+      "name": "📺 iqiyi资源",
+      "api": "https://www.iqiyizyapi.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -203,9 +198,9 @@
       }
     },
     {
-      "key": "subocj_com_450b99",
-      "name": "🎬 速播资源",
-      "api": "https://subocj.com/api.php/provide/vod",
+      "key": "api_guangsuapi_com_462ef6",
+      "name": "🎬 光速资源",
+      "api": "https://api.guangsuapi.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -225,9 +220,9 @@
       }
     },
     {
-      "key": "api_guangsuapi_com_462ef6",
-      "name": "🎬 光速资源",
-      "api": "https://api.guangsuapi.com/api.php/provide/vod",
+      "key": "subocj_com_450b99",
+      "name": "🎬 速播资源",
+      "api": "https://subocj.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -247,9 +242,9 @@
       }
     },
     {
-      "key": "api_yzzy_api_com_ac30bf",
-      "name": "🎬 优质资源",
-      "api": "https://api.yzzy-api.com/inc/apijson.php",
+      "key": "api_1080zyku_com_2d50e7",
+      "name": "🎬 神马云",
+      "api": "https://api.1080zyku.com/inc/apijson.php",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -268,9 +263,9 @@
       }
     },
     {
-      "key": "api_wujinapi_cc_77bcc5",
-      "name": "🎬 wujinapi无尽",
-      "api": "https://api.wujinapi.cc/api.php/provide/vod",
+      "key": "api_wujinapi_me_62869c",
+      "name": "🎬 无尽资源",
+      "api": "https://api.wujinapi.me/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",

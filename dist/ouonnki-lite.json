@@ -18,12 +18,6 @@
     "isEnabled": true
   },
   {
-    "id": "yonghu_ffzyapi8_com_ac71a2",
-    "name": "✨ 无广1线 (非凡)",
-    "url": "https://yonghu.ffzyapi8.com/api.php/provide/vod/from/ffm3u8/at/json",
-    "isEnabled": true
-  },
-  {
     "id": "taopianapi_com_d9f39e",
     "name": "🎬 淘片资源",
     "url": "https://taopianapi.com/cjapi/mc10/vod/json.html",
@@ -78,9 +72,9 @@
     "isEnabled": true
   },
   {
-    "id": "jyzyapi_com_0b70e6",
-    "name": "🎬 金鹰资源采集网",
-    "url": "https://jyzyapi.com/provide/vod",
+    "id": "jyzyapi_com_2ad9c5",
+    "name": "🎬 金鹰资源",
+    "url": "https://jyzyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -90,9 +84,9 @@
     "isEnabled": true
   },
   {
-    "id": "www_huyaapi_com_0a7f01",
+    "id": "www_huyaapi_com_27bc68",
     "name": "📺 虎牙资源",
-    "url": "https://www.huyaapi.com/api.php/provide/vod/at/json",
+    "url": "https://www.huyaapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
