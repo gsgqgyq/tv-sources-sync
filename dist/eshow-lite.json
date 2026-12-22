@@ -53,17 +53,6 @@
       }
     },
     {
-      "key": "bfzyapi_com_63feeb",
-      "name": "✨ 暴风资源",
-      "api": "https://bfzyapi.com/api.php/provide/vod",
-      "ad_tier": "noburn",
-      "profile": {
-        "tier": "noburn",
-        "res": "1080p",
-        "geo": 1
-      }
-    },
-    {
       "key": "caiji_dyttzyapi_com_a758bb",
       "name": "✨ 电影天堂",
       "api": "https://caiji.dyttzyapi.com/api.php/provide/vod",
@@ -76,8 +65,19 @@
       }
     },
     {
+      "key": "bfzyapi_com_63feeb",
+      "name": "✨ 暴风资源",
+      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "ad_tier": "noburn",
+      "profile": {
+        "tier": "noburn",
+        "res": "1080p",
+        "geo": 1
+      }
+    },
+    {
       "key": "api_ffzyapi_com_0cdf4a",
-      "name": "✨ 非凡资源",
+      "name": "🎌 非凡资源",
       "api": "https://api.ffzyapi.com/api.php/provide/vod",
       "ad_tier": "noburn",
       "profile": {
@@ -88,9 +88,9 @@
       }
     },
     {
-      "key": "cj_lzcaiji_com_f87387",
-      "name": "🎬 量子资源",
-      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
+      "key": "api_ukuapi88_com_13b038",
+      "name": "📺 U酷影视",
+      "api": "https://api.ukuapi88.com/api.php/provide/vod",
       "ad_tier": "unknown",
       "profile": {
         "tier": "unknown",
@@ -98,9 +98,9 @@
       }
     },
     {
-      "key": "api_ukuapi88_com_13b038",
-      "name": "📺 U酷影视",
-      "api": "https://api.ukuapi88.com/api.php/provide/vod",
+      "key": "cj_lzcaiji_com_f87387",
+      "name": "🎬 量子资源",
+      "api": "https://cj.lzcaiji.com/api.php/provide/vod",
       "ad_tier": "unknown",
       "profile": {
         "tier": "unknown",
@@ -118,9 +118,9 @@
       }
     },
     {
-      "key": "www_mdzyapi_com_a8fedf",
-      "name": "🎬 魔都资源",
-      "api": "https://www.mdzyapi.com/api.php/provide/vod",
+      "key": "mdzyapi_com_3bef6d",
+      "name": "🎬 魔都资源(b)",
+      "api": "https://mdzyapi.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -148,9 +148,9 @@
       }
     },
     {
-      "key": "www_huyaapi_com_27bc68",
-      "name": "📺 虎牙资源",
-      "api": "https://www.huyaapi.com/api.php/provide/vod",
+      "key": "360zyzz_com_426223",
+      "name": "📺 360 资源",
+      "api": "https://360zyzz.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -158,9 +158,9 @@
       }
     },
     {
-      "key": "ikunzyapi_com_bdfa59",
-      "name": "🎬 IK",
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+      "key": "iqiyizyapi_com_db5eab",
+      "name": "📺 爱奇艺",
+      "api": "https://iqiyizyapi.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
