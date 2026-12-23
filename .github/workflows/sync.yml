@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run source aggregation and live health check
+      - name: Run upstream source merge and dedup
         run: python3 sync_sources.py
 
       - name: Commit and push updated dist files
@@ -32,6 +32,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: sync verified TV sources ($(date -u +%Y-%m-%d))"
+            git commit -m "chore: sync merged TV sources ($(date -u +%Y-%m-%d))"
             git push
           fi

@@ -1,25 +1,33 @@
 #!/usr/bin/env python3
 """
-Aggregates, deduplicates (by URL, provider family, and real M3U8 CDN host),
-live-tests (API, keyword search, M3U8 reachability & resolution), and ranks
-VOD & Live sources into native formats for:
-  1. EdNovas/e-show  (db.json / REMOTE_DB_URL: {"sites": [{"key","name","api","ad_tier","profile"}]})
-  2. OuonnkiTV       (Auto-refresh Subscription: [{"id","name","url","isEnabled":true}])
+Pure upstream aggregation, host/URL deduplication, classification, and format
+conversion for VOD & Live sources.
+
+Design principles:
+  - Zero third-party CMS HTTP probing (upstreams already maintain health checks).
+  - Zero cross-domain mirror collapsing: distinct mirror domains are preserved
+    for resilience/anti-blocking; only exact URL duplicates and same-host
+    scheme/www/path variants (e.g. http vs https, /from/xxx, /at/json) are merged.
+  - Zero hardcoded ad-tier/profile overrides (lets EdNovas/e-show use its own
+    up-to-date built-in lib/site-profiles/profiles.json).
+  - 100% deterministic ordering based on independent upstream consensus.
+
+Outputs:
+  1. EdNovas/e-show  ({"sites": [{"key","name","api"}]})
+  2. OuonnkiTV       ([{"id","name","url","isEnabled":true}])
+  3. Live M3U list   (dist/live-sources.json)
+  4. Merge report    (dist/report.json)
 
 Zero third-party dependencies (Python 3.9+ stdlib only).
 """
 
-import hashlib
 import json
 import os
 import re
 import ssl
 import sys
-import time
-import urllib.error
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -32,155 +40,53 @@ UPSTREAMS = {
     "ziyuanzhan": "https://raw.githubusercontent.com/mylazily/ziyuanzhan/main/docs/data/online.json",
 }
 
-# Curated verified high-quality CMS seeds (matching e-show audited canonical hosts)
-# Format: (name, api_url, is_adult, is_shorts, is_verified_noburn)
-EXTRA_CURATED_CMS = [
-    ("如意资源", "https://cj.rycjapi.com/api.php/provide/vod", False, False, True),
-    ("西瓜资源", "https://caiji.xgzyapi.com/api.php/provide/vod", False, False, False),
-    ("无双资源", "https://api.wsyzy.net/api.php/provide/vod", False, False, True),
-    ("暴风资源", "https://bfzyapi.com/api.php/provide/vod", False, False, True),
-    ("电影天堂", "https://caiji.dyttzyapi.com/api.php/provide/vod", False, False, True),
-    ("非凡资源", "https://api.ffzyapi.com/api.php/provide/vod", False, False, True),
-]
-
-# Authoritative provider-family profiles audited via frame-sampling (aligned with e-show lib/site-profiles).
-# Keyed by provider_group_key() so mirror domains (e.g. hongniuzy3.com, huyazy.net, mtzy5.com, wujinapi.net)
-# CANNOT evade watermark ("ads") classification by switching TLDs or numbers.
-PROVIDER_PROFILES = {
-    # Verified noburn 1080p
-    "provider:ruyi": {"tier": "noburn", "res": "1080p", "geo": False, "clip": True, "rl": True},
-    "provider:wushuang": {"tier": "noburn", "res": "1080p", "geo": False},
-    "provider:baofeng": {"tier": "noburn", "res": "1080p", "geo": True},
-    "provider:dytt": {"tier": "noburn", "res": "1080p", "geo": True, "clip": True},
-    "provider:feifan": {"tier": "noburn", "res": "1080p", "geo": True, "clip": True},
-    # Global / CN unknown (no confirmed burned-in watermark)
-    "provider:xigua": {"tier": "unknown", "res": "1080p", "geo": False, "rl": True},
-    "taopianapi.com": {"tier": "unknown", "res": "", "geo": False},
-    "bhziyuan.com": {"tier": "unknown", "res": "", "geo": False},
-    "provider:liangzi": {"tier": "unknown", "res": "", "geo": True},
-    "provider:uku": {"tier": "unknown", "res": "", "geo": True},
-    "provider:jisu": {"tier": "unknown", "res": "", "geo": True},
-    "provider:tianya": {"tier": "unknown", "res": "", "geo": True},
-    # Shorts
-    "jipinvip1.com": {"tier": "noburn", "res": "720p", "geo": False},
-    # Confirmed burned-in ads/watermarks (never allow upstream "无广告" tags to override!)
-    "provider:haohua": {"tier": "ads", "res": "1080p", "geo": True},
-    "provider:subo": {"tier": "ads", "res": "1080p", "geo": True},
-    "provider:guangsu": {"tier": "ads", "res": "1080p", "geo": True},
-    "provider:huya": {"tier": "ads", "res": "1080p", "geo": False},
-    "provider:jinying": {"tier": "ads", "res": "1080p", "geo": False},
-    "provider:modu": {"tier": "ads", "res": "1080p", "geo": False},
-    "provider:hongniu": {"tier": "ads", "res": "1080p", "geo": False},
-    "provider:360": {"tier": "ads", "res": "1080p", "geo": False},
-    "provider:ikun": {"tier": "ads", "res": "1080p", "geo": False},
-    "provider:yinghua": {"tier": "ads", "res": "720p", "geo": False},
-    "provider:maotai": {"tier": "ads", "res": "720p", "geo": False},
-    "provider:yzzy": {"tier": "ads", "res": "1080p", "geo": True},
-    "apibdzy.com": {"tier": "ads", "res": "1080p", "geo": True},
-    "provider:iqiyi": {"tier": "ads", "res": "1080p", "geo": False},
-    "lovedan.net": {"tier": "ads", "res": "", "geo": True},
-    # v15.* watermarked no-search cluster
-    "provider:shandian": {"tier": "ads", "res": "1080p", "geo": True},
-    "provider:zuida": {"tier": "ads", "res": "1080p", "geo": True},
-    "okzyw.net": {"tier": "ads", "res": "1080p", "geo": True},
-    "kuaichezy.org": {"tier": "ads", "res": "1080p", "geo": True},
-    "niuniuzy.me": {"tier": "ads", "res": "1080p", "geo": True},
-    "yayazy.net": {"tier": "ads", "res": "1080p", "geo": True},
-    "provider:suoni": {"tier": "ads", "res": "1080p", "geo": True},
-    "provider:wujin": {"tier": "ads", "res": "720p", "geo": False},
-    "dbzy5.com": {"tier": "ads", "res": "1080p", "geo": True},
+# Logical upstream repository ownership (smallmain_full + smallmain_full18 count as 1 repo)
+UPSTREAM_REPO = {
+    "smallmain_full": "smallmain",
+    "smallmain_full18": "smallmain",
+    "rss1126": "rss1126",
+    "ziyuanzhan": "ziyuanzhan",
 }
 
-# Preferred canonical host per provider family (so e-show site-profiles match directly)
-PREFERRED_CANONICAL_HOSTS = {
-    "api.ffzyapi.com",
-    "caiji.dyttzyapi.com",
-    "bfzyapi.com",
-    "cj.rycjapi.com",
-    "api.wsyzy.net",
-    "caiji.xgzyapi.com",
-    "cj.lzcaiji.com",
-    "api.ukuapi88.com",
-    "mdzyapi.com",
+# Known adult hosts that occasionally appear in SFW upstream lists or lack adult tags upstream
+KNOWN_ADULT_HOSTS = {
+    "dadiapi.com",
+    "hsckzy888.com",
+    "hsckzy.xyz",
+    "xxavs.com",
+    "xxibaozyw.com",
+    "xiangjiaozyw.com",
 }
 
-PROVIDER_FAMILIES = [
-    ("jyzyapi", "provider:jinying"),
-    ("jinyingzy", "provider:jinying"),
-    ("wujinapi", "provider:wujin"),
-    ("hongniuzy", "provider:hongniu"),
-    ("ffzyapi", "provider:feifan"),
-    ("ffzy5", "provider:feifan"),
-    ("ffzy.tv", "provider:feifan"),
-    ("huyaapi", "provider:huya"),
-    ("huyazy", "provider:huya"),
-    ("mujiziyuan", "provider:muji"),
-    ("mdzyapi", "provider:modu"),
-    ("moduapi", "provider:modu"),
-    ("moduzy", "provider:modu"),
-    ("haohuazy", "provider:haohua"),
-    ("hhzyapi", "provider:haohua"),
-    ("suoniapi", "provider:suoni"),
-    ("suonizy", "provider:suoni"),
-    ("zuidapi", "provider:zuida"),
-    ("zuidazy", "provider:zuida"),
-    ("guangsuapi", "provider:guangsu"),
-    ("ikunzyapi", "provider:ikun"),
-    ("tyyszy", "provider:tianya"),
-    ("sdzyapi", "provider:shandian"),
-    ("yhzy", "provider:yinghua"),
-    ("apiyhzy", "provider:yinghua"),
-    ("360zy", "provider:360"),
-    ("subocaiji", "provider:subo"),
-    ("subocj", "provider:subo"),
-    ("xinlangapi", "provider:subo"),  # Shares play.xluuss.com CDN with subocj
-    ("lziapi", "provider:liangzi"),
-    ("lzcaiji", "provider:liangzi"),
-    ("lzzyapi", "provider:liangzi"),
-    ("iqiyizyapi", "provider:iqiyi"),
-    ("maotaizy", "provider:maotai"),
-    ("mtzy5", "provider:maotai"),
-    ("yzzy-api", "provider:yzzy"),
-    ("1080zyku", "provider:yzzy"),    # Shares svip.high25-playback.com & exact catalog with yzzy-api
-    ("ukuapi", "provider:uku"),
-    ("bfzyapi", "provider:baofeng"),
-    ("apibfzy", "provider:baofeng"),
-    ("dyttzyapi", "provider:dytt"),
-    ("dyttcj", "provider:dytt"),
-    ("xgzyapi", "provider:xigua"),
-    ("rycjapi", "provider:ruyi"),
-    ("wsyzy", "provider:wushuang"),
-    ("jszyapi", "provider:jisu"),
-]
-
-MIRROR_SUBDOMAIN_RE = re.compile(r"^(?:www|api|cj|caiji|m3u8|cdn|xsd|yonghu|json02|json)\.")
-RES_RE = re.compile(r"RESOLUTION=(\d+)x(\d+)", re.I)
-
-LITE_COUNT = 16
-MAX_ADS_IN_LITE = 5
-MAX_WORKERS = 20
-VOD_TIMEOUT = 9
-M3U8_TIMEOUT = 6
-LIVE_TIMEOUT = 10
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
-    "Accept": "application/json, text/plain, */*",
+# Known shorts-focused hosts (static classification without live probing)
+KNOWN_SHORTS_HOSTS = {
+    "jipinvip1.com",
 }
 
-ADULT_KEYWORDS = [
-    "🔞", "18+", "18禁", "成人", "伦理", "福利", "AV", "麻豆", "91", "草榴",
-    "森林", "奶香", "鲨鱼", "奥斯卡", "玉兔", "乐播", "老色", "番外", "大地",
-    "鸡坤", "色猫", "桃花", "探探", "小鸡", "辣椒", "大奶", "丝袜", "性爱",
-    "抖阴", "黄瓜", "杏吧", "色南", "百万", "滴滴", "越南", "精品资源",
-    "番号", "美少女", "淫水", "香奶", "白嫖", "小湿妹", "黄AV", "JKUN",
-    "155资源", "91麻豆", "老鸭", "色窝", "日日", "羞羞", "污污", "黄色", "黑料",
+# Strict adult keywords matched ONLY against site name and explicit tags (never long descriptions)
+ADULT_NAME_KEYWORDS = [
+    "🔞", "18+", "18禁", "成人", "伦理", "福利", "麻豆", "草榴",
+    "森林资源", "奶香", "鲨鱼资源", "奥斯卡", "玉兔", "乐播", "老色", "大地资源",
+    "鸡坤", "色猫", "桃花资源", "探探", "小鸡资源", "辣椒资源", "大奶", "大X子",
+    "丝袜", "性爱", "抖阴", "黄瓜", "杏吧", "色南", "滴滴资源", "越南资源",
+    "精品X", "番号", "美少女", "淫水", "X水机", "香奶", "香X儿", "白嫖",
+    "小湿妹", "湿乐园", "黄AV", "搜AV", "JKUN", "155资源", "91麻豆",
+    "老鸭", "色窝", "日日", "羞羞", "污污", "黄色", "黑料", "细胞网", "香蕉资源",
 ]
 
 SHORTS_KEYWORDS = ["短剧", "爽剧", "微短剧", "漫剧"]
 FOURK_KEYWORDS = ["4K", "4k", "蓝光"]
 ANIME_KEYWORDS = ["动漫", "番剧", "二次元", "樱花", "魔都动漫"]
-TV_PLATFORM_KEYWORDS = ["点播", "爱奇艺", "iqiyi", "优酷", "U酷", "360", "新浪", "虎牙", "电视", "TV", "腾讯", "芒果", "搜狐"]
+TV_PLATFORM_KEYWORDS = [
+    "点播", "爱奇艺", "iqiyi", "优酷", "U酷", "360", "新浪", "虎牙", "电视", "TV", "腾讯", "芒果", "搜狐",
+]
+
+MIN_CONSENSUS_FOR_LITE = 2
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; tv-sources-sync/2.0)",
+    "Accept": "application/json, text/plain, */*",
+}
 
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
@@ -198,85 +104,22 @@ def norm_url(url: str) -> str:
         return ""
     u = url.strip().rstrip("/")
     p = urllib.parse.urlsplit(u)
-    if p.scheme not in ("http", "https") or not p.netloc:
+    if p.scheme.lower() not in ("http", "https") or not p.netloc:
         return ""
     return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/"), p.query, ""))
 
 
-def host_of(url: str) -> str:
+def host_key_of(url: str) -> str:
+    """Canonical host key (lowercase hostname + non-default port, stripping leading www.)."""
     p = urllib.parse.urlsplit(url)
-    h = (p.hostname or p.netloc or "").lower().rstrip(".")
-    return h[4:] if h.startswith("www.") else h
+    netloc = (p.netloc or "").lower().rstrip(".")
+    return netloc[4:] if netloc.startswith("www.") else netloc
 
 
 def url_dedup_key(url: str) -> str:
-    """Dedup key ignoring http vs https and trailing slash."""
+    """Exact URL key ignoring http/https scheme and trailing slash."""
     p = urllib.parse.urlsplit(url)
     return f"{p.netloc.lower()}{p.path.rstrip('/').lower()}"
-
-
-def provider_group_key(url: str) -> str:
-    """Canonical provider/brand key to collapse mirror domains and /from/ variants."""
-    p = urllib.parse.urlsplit(url)
-    host = (p.hostname or p.netloc or "").lower()
-    for token, canon in PROVIDER_FAMILIES:
-        if token in host:
-            return canon
-    stripped = host
-    while True:
-        nxt = MIRROR_SUBDOMAIN_RE.sub("", stripped)
-        if nxt == stripped:
-            break
-        stripped = nxt
-    return stripped or host
-
-
-def lookup_profile(url: str) -> dict:
-    gk = provider_group_key(url)
-    if gk in PROVIDER_PROFILES:
-        return dict(PROVIDER_PROFILES[gk])
-    h = host_of(url)
-    if h in PROVIDER_PROFILES:
-        return dict(PROVIDER_PROFILES[h])
-    return {}
-
-
-def dedup_working_by_provider_and_cdn(records: list) -> tuple:
-    """Keep the single highest-ranked endpoint per provider/brand AND per real M3U8 CDN host."""
-    seen_providers = set()
-    seen_cdns = set()
-    kept = []
-    dropped = 0
-    for rec in records:
-        gk = provider_group_key(rec["url"])
-        if gk in seen_providers:
-            dropped += 1
-            continue
-        cdn = (rec.get("cdn_host") or "").lower().strip()
-        # Normalize numbered shard prefixes like v15.foo.com / svip.foo.com -> keep exact host
-        # because two distinct brands sharing exact same play hostname (e.g. play.xluuss.com,
-        # svip.high25-playback.com) are guaranteed mirror clones.
-        if cdn and not rec.get("is_adult") and cdn in seen_cdns:
-            dropped += 1
-            continue
-        seen_providers.add(gk)
-        if cdn:
-            seen_cdns.add(cdn)
-        kept.append(rec)
-    return kept, dropped
-
-
-def is_fresh_record(rec: dict, max_age_days: int = 90) -> bool:
-    raw_time = (rec.get("latest_time") or "").strip()
-    if not raw_time:
-        return True
-    date_part = raw_time[:10]
-    try:
-        dt = datetime.strptime(date_part, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-        age = (datetime.now(timezone.utc) - dt).days
-        return age <= max_age_days
-    except Exception:
-        return True
 
 
 def clean_name(name: str) -> str:
@@ -286,476 +129,325 @@ def clean_name(name: str) -> str:
     return s or (name or "").strip()
 
 
-def effective_tier(rec: dict) -> str:
-    prof = rec.get("profile") or {}
-    if prof.get("tier") in ("clean", "noburn", "insert", "unknown", "ads"):
-        return prof["tier"]
-    # Only trust upstream no_ad tag if site is NOT audited as ads
-    if rec.get("no_ad"):
-        return "noburn"
-    return "unknown"
+def is_adult_name_or_tags(name: str, tags: list) -> bool:
+    combined = f"{name or ''} {' '.join(tags or [])}".upper()
+    return any(k.upper() in combined for k in ADULT_NAME_KEYWORDS)
+
+
+def is_shorts_name_or_tags(name: str, tags: list) -> bool:
+    combined = f"{name or ''} {' '.join(tags or [])}"
+    return any(k in combined for k in SHORTS_KEYWORDS)
+
+
+def is_likely_xml_only_path(url: str) -> bool:
+    """Detect legacy MacCMS XML-only endpoints (e.g. /inc/api.php or /api.php without /provide/vod)."""
+    path = urllib.parse.urlsplit(url).path.rstrip("/").lower()
+    return path in ("/inc/api.php", "/api.php")
+
+
+def path_preference_rank(url: str) -> int:
+    """Lower is better: prefer standard MacCMS v10 JSON paths over /from/ or legacy XML paths."""
+    path = urllib.parse.urlsplit(url).path.rstrip("/").lower()
+    if path == "/api.php/provide/vod":
+        return 0
+    if path in ("/provide/vod", "/xinlangapi.php/provide/vod", "/jacloudapi.php/provide/vod"):
+        return 1
+    if path.endswith("/apijson.php") or path.endswith("/json.html") or path.endswith("/json.php"):
+        return 2
+    if "/provide/vod" in path and "/from/" not in path and not path.startswith("/inc/"):
+        return 3
+    if "/provide/vod" in path and "/from/" not in path:
+        return 4
+    if "/provide/vod" in path:
+        return 5
+    if path.endswith("/api_mac10.php"):
+        return 6
+    return 7
+
+
+def endpoint_choice_key(ep: dict):
+    """
+    Deterministic ranking to pick the single best URL among variants of the SAME host:
+      1. Standard JSON path (e.g. /api.php/provide/vod beats /from/xxx or /at/json)
+      2. Higher independent upstream consensus on this exact URL (respects www vs bare host)
+      3. HTTPS over HTTP
+      4. Shorter / cleaner URL
+    """
+    url = ep["url"]
+    path_rank = path_preference_rank(url)
+    repo_count = -len(ep["repos"])
+    upstream_count = -len(ep["upstreams"])
+    is_https = 0 if url.startswith("https://") else 1
+    has_www = 1 if (urllib.parse.urlsplit(url).hostname or "").lower().startswith("www.") else 0
+    return (path_rank, repo_count, upstream_count, is_https, has_www, len(url), url)
+
+
+def name_choice_key(name: str, source_tag: str):
+    """Prefer clean display names without noisy suffixes like '(hls)'."""
+    has_variant_suffix = 1 if re.search(r"(\(hls\)|采集接口|采集网)", name, re.I) else 0
+    source_rank = {"smallmain_full": 0, "rss1126": 1, "ziyuanzhan": 2, "smallmain_full18": 3}.get(source_tag, 9)
+    return (has_variant_suffix, source_rank, len(name), name)
+
+
+def make_stable_key(host_key: str) -> str:
+    """Stable client ID derived from normalized host (survives http/https, www, and path cleanup)."""
+    key = re.sub(r"[^a-z0-9]+", "_", host_key.lower()).strip("_")
+    return key or "source"
 
 
 def format_display_name(rec: dict) -> str:
     base = clean_name(rec.get("name", ""))
-    tier = effective_tier(rec)
     if rec.get("is_adult"):
         return f"🔞 {base}"
     if rec.get("is_shorts"):
         return f"📱 {base}"
     if any(k in base for k in FOURK_KEYWORDS):
         return f"💎 {base}"
-    if rec.get("is_anime") or any(k.lower() in base.lower() for k in ANIME_KEYWORDS):
+    if any(k.lower() in base.lower() for k in ANIME_KEYWORDS):
         return f"🎌 {base}"
-    if tier in ("clean", "noburn"):
-        return f"✨ {base}"
     if any(k.lower() in base.lower() for k in TV_PLATFORM_KEYWORDS):
         return f"📺 {base}"
     return f"🎬 {base}"
 
 
-def make_stable_key(url: str) -> str:
-    p = urllib.parse.urlsplit(url)
-    host = re.sub(r"[^a-z0-9]+", "_", p.netloc.lower()).strip("_")
-    h = hashlib.md5(url.encode("utf-8")).hexdigest()[:6]
-    return f"{host}_{h}"
-
-
-def is_adult_text(text: str) -> bool:
-    t = (text or "").upper()
-    return any(k.upper() in t for k in ADULT_KEYWORDS)
-
-
-def is_shorts_text(text: str) -> bool:
-    t = text or ""
-    return any(k in t for k in SHORTS_KEYWORDS)
-
-
-def extract_first_m3u8(items: list) -> str:
-    for it in items[:8]:
-        pu = str(it.get("vod_play_url", ""))
-        for grp in pu.split("$$$"):
-            for ep in grp.split("#"):
-                if "$" in ep:
-                    u = ep.split("$", 1)[1].strip()
-                    if u.lower().startswith(("http://", "https://")) and ".m3u8" in u.lower():
-                        return u
-    return ""
-
-
-def normalize_res_from_wh(w: int, h: int) -> str:
-    if w >= 3800 or h >= 2000:
-        return "4k"
-    if w >= 1900 or h >= 1000:
-        return "1080p"
-    if w >= 1200 or h >= 700:
-        return "720p"
-    if h > 0:
-        return "sd"
-    return ""
-
-
-def collect_sources():
-    """Fetch all upstream repositories and merge metadata by deduplicated API URL."""
-    merged = {}
-    live_candidates = []
+def collect_and_merge():
+    """Fetch all upstream JSONs and deduplicate by exact URL + same-host path/scheme/www variants."""
+    endpoints = {}  # url_dedup_key -> endpoint metadata
+    live_by_url = {}
     upstream_status = {}
+    raw_vod_rows = 0
+    raw_live_rows = 0
+    skipped_unhealthy_rows = 0
 
-    def upsert(raw_url: str, name: str, source_tag: str, is_adult: bool = False,
-               is_shorts: bool = False, no_ad: bool = False, detail: str = ""):
+    def add_vod(raw_url: str, name: str, source_tag: str, is_adult: bool = False,
+                is_shorts: bool = False, tags: list = None):
+        nonlocal raw_vod_rows
         u = norm_url(raw_url)
         if not u:
             return
+        raw_vod_rows += 1
         dk = url_dedup_key(u)
+        hk = host_key_of(u)
         cname = clean_name(name)
-        adult = is_adult or is_adult_text(name)
-        shorts = (not adult) and (is_shorts or is_shorts_text(name))
-        prof = lookup_profile(u)
-        # Never allow upstream self-reported "无广告" tags to override frame-audited "ads"
-        if prof.get("tier") == "ads":
-            no_ad = False
-        elif prof.get("tier") in ("clean", "noburn"):
-            no_ad = True
+        repo = UPSTREAM_REPO[source_tag]
 
-        if dk not in merged:
-            merged[dk] = {
+        adult = (hk in KNOWN_ADULT_HOSTS) or bool(is_adult) or is_adult_name_or_tags(cname, tags or [])
+        shorts = (not adult) and (
+            (hk in KNOWN_SHORTS_HOSTS) or bool(is_shorts) or is_shorts_name_or_tags(cname, tags or [])
+        )
+
+        if dk not in endpoints:
+            endpoints[dk] = {
                 "url": u,
-                "name": cname or dk,
-                "detail": detail,
+                "host_key": hk,
+                "names": [(cname or hk, source_tag)],
                 "is_adult": adult,
                 "is_shorts": shorts,
-                "no_ad": no_ad,
-                "profile": prof,
-                "upstreams": [source_tag],
+                "upstreams": {source_tag},
+                "repos": {repo},
             }
         else:
-            rec = merged[dk]
-            if u.startswith("https://") and rec["url"].startswith("http://"):
-                rec["url"] = u
-            rec["is_adult"] = rec["is_adult"] or adult
-            rec["is_shorts"] = (not rec["is_adult"]) and (rec["is_shorts"] or shorts)
-            if prof:
-                rec["profile"] = prof
-            if rec.get("profile", {}).get("tier") == "ads":
-                rec["no_ad"] = False
-            else:
-                rec["no_ad"] = rec["no_ad"] or no_ad
-            if source_tag == "curated" and cname:
-                rec["name"] = cname
-            if source_tag not in rec["upstreams"]:
-                rec["upstreams"].append(source_tag)
-            if not rec["detail"] and detail:
-                rec["detail"] = detail
+            ep = endpoints[dk]
+            if u.startswith("https://") and ep["url"].startswith("http://"):
+                ep["url"] = u
+            if cname:
+                ep["names"].append((cname, source_tag))
+            ep["is_adult"] = ep["is_adult"] or adult
+            ep["is_shorts"] = (not ep["is_adult"]) and (ep["is_shorts"] or shorts)
+            ep["upstreams"].add(source_tag)
+            ep["repos"].add(repo)
 
-    # 1. smallmain full.json (SFW)
-    sfw_dks = set()
+    # 1. smallmain full.json (SFW) — track SFW hosts for host-level diff against full-plus18
+    sfw_smallmain_hosts = set()
     try:
         d = fetch_json(UPSTREAMS["smallmain_full"])
         cnt = 0
         for k, v in (d.get("api_site") or {}).items():
-            api = v.get("api", "")
-            if api:
-                upsert(api, v.get("name", k), "smallmain_full", is_adult=False, detail=v.get("detail", ""))
-                sfw_dks.add(url_dedup_key(norm_url(api)))
+            u = norm_url(v.get("api", ""))
+            if u:
+                hk = host_key_of(u)
+                if hk not in KNOWN_ADULT_HOSTS:
+                    sfw_smallmain_hosts.add(hk)
+                add_vod(u, v.get("name", k), "smallmain_full", is_adult=False)
                 cnt += 1
         upstream_status["smallmain_full"] = {"ok": True, "count": cnt}
     except Exception as e:
         upstream_status["smallmain_full"] = {"ok": False, "error": str(e)}
 
-    # 2. smallmain full-plus18.json (extract 18+ additions)
+    # 2. smallmain full-plus18.json (diff by normalized host, NOT exact URL path)
     try:
         d = fetch_json(UPSTREAMS["smallmain_full18"])
         cnt = 0
         for k, v in (d.get("api_site") or {}).items():
-            api = v.get("api", "")
-            if api:
-                dk = url_dedup_key(norm_url(api))
-                is_18 = dk not in sfw_dks
-                upsert(api, v.get("name", k), "smallmain_full18", is_adult=is_18, detail=v.get("detail", ""))
+            u = norm_url(v.get("api", ""))
+            if u:
+                hk = host_key_of(u)
+                is_18 = hk not in sfw_smallmain_hosts
+                add_vod(u, v.get("name", k), "smallmain_full18", is_adult=is_18)
                 cnt += 1
         upstream_status["smallmain_full18"] = {"ok": True, "count": cnt}
     except Exception as e:
         upstream_status["smallmain_full18"] = {"ok": False, "error": str(e)}
 
-    # 3. rss1126 libretv-sources.json (VOD + Shorts + Live M3U)
+    # 3. rss1126 libretv-sources.json (VOD + Live M3U)
     try:
         d = fetch_json(UPSTREAMS["rss1126"])
         cnt = 0
+        live_cnt = 0
         for s in d.get("sources") or []:
             api = s.get("url", "")
             if api:
-                upsert(
+                add_vod(
                     api,
                     s.get("name", ""),
                     "rss1126",
                     is_adult=bool(s.get("isAdult", False)),
-                    is_shorts=is_shorts_text(s.get("name", "")),
-                    detail=s.get("detail", ""),
                 )
                 cnt += 1
         for ls in d.get("liveSources") or []:
-            if ls.get("url"):
-                live_candidates.append({"name": ls.get("name", ""), "url": ls["url"].strip()})
-        upstream_status["rss1126"] = {"ok": True, "count": cnt, "live": len(live_candidates)}
+            lu = norm_url(ls.get("url", ""))
+            if lu:
+                raw_live_rows += 1
+                live_cnt += 1
+                ldk = url_dedup_key(lu)
+                if ldk not in live_by_url:
+                    live_by_url[ldk] = {
+                        "name": (ls.get("name") or "").strip() or ldk,
+                        "url": lu,
+                        "upstream": "rss1126",
+                    }
+                elif lu.startswith("https://") and live_by_url[ldk]["url"].startswith("http://"):
+                    live_by_url[ldk]["url"] = lu
+        upstream_status["rss1126"] = {"ok": True, "count": cnt, "live": live_cnt}
     except Exception as e:
         upstream_status["rss1126"] = {"ok": False, "error": str(e)}
 
-    # 4. mylazily/ziyuanzhan online.json (exclusive sources + tags)
+    # 4. mylazily/ziyuanzhan online.json (respect upstream's own status/health flag)
     try:
         d = fetch_json(UPSTREAMS["ziyuanzhan"])
         cnt = 0
         for s in d.get("data") or []:
             api = s.get("api", "")
-            if api:
-                tags_str = " ".join(s.get("tags") or []) + " " + (s.get("description") or "")
-                no_ad = any(w in tags_str for w in ["无广告", "无水印", "纯净"])
-                adult = is_adult_text(s.get("name", "") + " " + tags_str)
-                shorts = is_shorts_text(s.get("name", "") + " " + tags_str)
-                upsert(api, s.get("name", ""), "ziyuanzhan", is_adult=adult, is_shorts=shorts, no_ad=no_ad, detail=s.get("link", ""))
-                cnt += 1
+            if not api:
+                continue
+            health = s.get("health") or {}
+            if health.get("is_alive") is False:
+                skipped_unhealthy_rows += 1
+                continue
+            add_vod(
+                api,
+                s.get("name", ""),
+                "ziyuanzhan",
+                tags=s.get("tags") or [],
+            )
+            cnt += 1
         upstream_status["ziyuanzhan"] = {"ok": True, "count": cnt}
     except Exception as e:
         upstream_status["ziyuanzhan"] = {"ok": False, "error": str(e)}
 
-    # 5. Curated verified high-quality CMS seeds
-    curated_cnt = 0
-    for name, api, is_adult, is_shorts, no_ad in EXTRA_CURATED_CMS:
-        upsert(api, name, "curated", is_adult=is_adult, is_shorts=is_shorts, no_ad=no_ad)
-        curated_cnt += 1
-    upstream_status["curated"] = {"ok": True, "count": curated_cnt}
+    # Guardrail: require at least 2 healthy upstreams and reasonable merged volume
+    ok_upstreams = sum(1 for st in upstream_status.values() if st.get("ok"))
+    if ok_upstreams < 2 or len(endpoints) < 20:
+        print(
+            f"ERROR: Only {ok_upstreams} upstreams succeeded and {len(endpoints)} endpoints found "
+            "— aborting to protect existing dist/.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
-    return list(merged.values()), live_candidates, upstream_status
+    # Group strictly by normalized host (strips www. only; preserves distinct mirror domains)
+    by_host = {}
+    for ep in endpoints.values():
+        by_host.setdefault(ep["host_key"], []).append(ep)
 
+    merged_records = []
+    xml_only_dropped = []
+    dedup_audit = []
 
-def probe_m3u8(m3u8_url: str) -> tuple:
-    """Check if an M3U8 endpoint is reachable directly and extract resolution if present."""
-    if not m3u8_url:
-        return False, "", 0
-    req = urllib.request.Request(
-        m3u8_url,
-        headers={
-            "User-Agent": HEADERS["User-Agent"],
-            "Origin": "https://tv.example.com",
-            "Accept": "*/*",
-        },
-    )
-    t0 = time.time()
-    try:
-        with urllib.request.urlopen(req, context=CTX, timeout=M3U8_TIMEOUT) as resp:
-            raw = resp.read(65536).decode("utf-8", errors="replace")
-            ms = round((time.time() - t0) * 1000)
-            if not raw.lstrip().startswith("#EXTM3U"):
-                return False, "", ms
-            res = ""
-            m = RES_RE.search(raw)
-            if m:
-                res = normalize_res_from_wh(int(m.group(1)), int(m.group(2)))
-            return True, res, ms
-    except Exception:
-        return False, "", round((time.time() - t0) * 1000)
-
-
-def probe_search(api_url: str) -> tuple:
-    """Verify whether keyword search (wd=) actually works instead of returning unfiltered list."""
-    sep = "&" if "?" in api_url else "?"
-    kw = "庆余年"
-    u = f"{api_url}{sep}ac=detail&wd={urllib.parse.quote(kw)}"
-    req = urllib.request.Request(u, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, context=CTX, timeout=VOD_TIMEOUT) as resp:
-            body = resp.read(500_000).decode("utf-8", errors="replace")
-            if not body.lstrip().startswith("{"):
-                return False, ""
-            data = json.loads(body)
-            items = data.get("list") or []
-            matched = [it for it in items if "庆余" in str(it.get("vod_name", ""))]
-            if matched:
-                return True, extract_first_m3u8(matched)
-    except Exception:
-        pass
-    return False, ""
-
-
-def test_vod(rec: dict) -> dict:
-    url = rec["url"]
-    sep = "&" if "?" in url else "?"
-    test_url = f"{url}{sep}ac=videolist&pg=1"
-    t0 = time.time()
-    out = dict(rec)
-    out.update({
-        "ok": False,
-        "latency_ms": None,
-        "total": 0,
-        "has_m3u8": False,
-        "m3u8_ok": False,
-        "m3u8_ms": None,
-        "search_ok": False,
-        "detected_res": "",
-        "cdn_host": "",
-        "latest_time": "",
-        "error": None,
-    })
-    try:
-        req = urllib.request.Request(test_url, headers=HEADERS)
-        with urllib.request.urlopen(req, context=CTX, timeout=VOD_TIMEOUT) as resp:
-            body = resp.read(5_000_000).decode("utf-8", errors="replace")
-            out["latency_ms"] = round((time.time() - t0) * 1000)
-            s = body.lstrip()
-            if not s.startswith("{"):
-                out["error"] = "xml_or_html"
-                return out
-            data = json.loads(body)
-            items = data.get("list") or []
-            if not isinstance(items, list) or len(items) == 0:
-                out["error"] = "empty_list"
-                return out
-            out["ok"] = True
-            try:
-                out["total"] = int(data.get("total", 0))
-            except Exception:
-                out["total"] = len(items)
-            times = [str(it.get("vod_time", "")) for it in items if it.get("vod_time")]
-            out["latest_time"] = max(times) if times else ""
-            sample_m3u8 = extract_first_m3u8(items)
-            out["has_m3u8"] = bool(sample_m3u8)
-
-            # Detect shorts-focused and anime-focused sites by item types/names
-            if not out["is_adult"]:
-                sample = items[:10]
-                if sample:
-                    if not out["is_shorts"]:
-                        short_hits = sum(
-                            1 for it in sample
-                            if any(k in str(it.get("type_name", "")) or k in str(it.get("vod_name", "")) for k in ("短剧", "漫剧"))
-                        )
-                        if short_hits / len(sample) >= 0.8:
-                            out["is_shorts"] = True
-                    anime_hits = sum(
-                        1 for it in sample
-                        if any(k in str(it.get("type_name", "")) for k in ["动漫", "番剧", "动画"])
-                    )
-                    if anime_hits / len(sample) >= 0.9:
-                        out["is_anime"] = True
-
-            # Deep quality probes for SFW endpoints: keyword search + real M3U8 reachability
-            if not out["is_adult"] and out["has_m3u8"]:
-                if not out["is_shorts"]:
-                    srch_ok, srch_m3u8 = probe_search(url)
-                    out["search_ok"] = srch_ok
-                    if srch_m3u8:
-                        sample_m3u8 = srch_m3u8
-                else:
-                    out["search_ok"] = True
-                if sample_m3u8:
-                    out["cdn_host"] = (urllib.parse.urlsplit(sample_m3u8).hostname or "").lower()
-                    m_ok, m_res, m_ms = probe_m3u8(sample_m3u8)
-                    out["m3u8_ok"] = m_ok
-                    out["m3u8_ms"] = m_ms
-                    if m_res:
-                        out["detected_res"] = m_res
-    except urllib.error.HTTPError as e:
-        out["latency_ms"] = round((time.time() - t0) * 1000)
-        out["error"] = f"HTTP_{e.code}"
-    except Exception as e:
-        out["latency_ms"] = round((time.time() - t0) * 1000)
-        out["error"] = type(e).__name__
-    return out
-
-
-def test_live(item: dict) -> dict:
-    url = item["url"]
-    t0 = time.time()
-    out = {"name": item["name"], "url": url, "ok": False, "channels": 0, "latency_ms": None, "error": None}
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, context=CTX, timeout=LIVE_TIMEOUT) as resp:
-            body = resp.read(3_000_000).decode("utf-8", errors="replace")
-            out["latency_ms"] = round((time.time() - t0) * 1000)
-            if "#EXTM3U" in body[:500] or "#EXTINF" in body[:2000]:
-                out["ok"] = True
-                out["channels"] = body.count("#EXTINF")
-            else:
-                out["error"] = "not_m3u"
-    except Exception as e:
-        out["latency_ms"] = round((time.time() - t0) * 1000)
-        out["error"] = type(e).__name__
-    return out
-
-
-def quality_bucket(rec: dict) -> int:
-    """
-    0: Verified noburn (clean frames) + globally reachable M3U8 (e.g. 如意, 无双)
-    1: Unknown/clean-candidate + globally reachable M3U8 + working search (e.g. 西瓜, 淘片, 百花)
-    2: Verified noburn + CN-direct geo-restricted (e.g. 暴风, 电影天堂, 非凡)
-    3: Unknown + CN-direct geo-restricted + working search (e.g. 量子, U酷, 极速)
-    4: Watermarked (ads) + globally reachable M3U8 + working search (backup catalog)
-    5: Other working endpoints
-    """
-    tier = effective_tier(rec)
-    prof = rec.get("profile") or {}
-    m3u8_ok = bool(rec.get("m3u8_ok"))
-    srch_ok = bool(rec.get("search_ok"))
-    is_geo = bool(prof.get("geo"))
-
-    if tier in ("clean", "noburn"):
-        if m3u8_ok:
-            return 0
-        if is_geo or srch_ok:
-            return 2
-        return 5
-    if tier == "unknown":
-        if m3u8_ok and srch_ok:
-            return 1
-        if m3u8_ok:
-            return 1
-        if is_geo and srch_ok:
-            return 3
-        return 5
-    # tier == "ads"
-    if m3u8_ok and srch_ok:
-        return 4
-    return 5
-
-
-def quality_sort_key(rec: dict):
-    """Lower tuple = higher priority."""
-    bucket = quality_bucket(rec)
-    now_ym = datetime.now(timezone.utc).strftime("%Y-%m")
-    is_fresh = 0 if (rec.get("latest_time") or "").startswith(now_ym) else 1
-    has_m3u8 = 0 if rec.get("has_m3u8") else 1
-    is_https = 0 if (rec.get("url") or "").startswith("https://") else 1
-    srch_rank = 0 if rec.get("search_ok") else 1
-    # Prefer canonical audited hosts when collapsing mirrors within the same provider family
-    canon_rank = 0 if host_of(rec["url"]) in PREFERRED_CANONICAL_HOSTS else 1
-    prof_res = (rec.get("profile") or {}).get("res") or rec.get("detected_res") or ""
-    res_rank = {"4k": 0, "1080p": 1, "720p": 2, "sd": 3}.get(prof_res, 2)
-    lat = rec.get("latency_ms") if rec.get("latency_ms") is not None else 99999
-    return (has_m3u8, bucket, srch_rank, canon_rank, res_rank, is_fresh, is_https, lat)
-
-
-def is_low_quality_drop(rec: dict) -> bool:
-    """Drop broken/unsearchable watermarked mirror-farm sites (e.g. v15.* ads + s:0 + 403)."""
-    if rec.get("is_adult") or rec.get("is_shorts"):
-        return False
-    tier = effective_tier(rec)
-    # Drop confirmed watermarked (ads) sites that fail both keyword search AND global M3U8 probe
-    if tier == "ads" and not rec.get("search_ok") and not rec.get("m3u8_ok"):
-        return True
-    # Drop unknown/unverified sites whose M3U8 is dead/403 AND are NOT known CN-direct mirrors
-    prof = rec.get("profile") or {}
-    if tier == "unknown" and not rec.get("m3u8_ok") and not prof.get("geo"):
-        return True
-    return False
-
-
-def build_lite_selection(sfw_movies: list) -> list:
-    """Select curated top-tier SFW VOD sources: clean/noburn & global-fast first, capped ads backup."""
-    out = []
-    ads_cnt = 0
-    for rec in sfw_movies:
-        b = quality_bucket(rec)
-        if b >= 5:
+    for hk, eps in sorted(by_host.items()):
+        non_xml = [e for e in eps if not is_likely_xml_only_path(e["url"])]
+        if not non_xml:
+            for e in eps:
+                xml_only_dropped.append({"host": hk, "url": e["url"], "upstreams": sorted(e["upstreams"])})
             continue
-        if effective_tier(rec) == "ads":
-            if ads_cnt >= MAX_ADS_IN_LITE:
-                continue
-            ads_cnt += 1
-        out.append(rec)
-        if len(out) >= LITE_COUNT:
-            break
-    return out
+
+        ranked = sorted(non_xml, key=endpoint_choice_key)
+        winner = ranked[0]
+
+        all_upstreams = sorted({u for e in eps for u in e["upstreams"]})
+        all_repos = sorted({r for e in eps for r in e["repos"]})
+        all_names = [pair for e in eps for pair in e["names"]]
+        best_name = sorted(all_names, key=lambda x: name_choice_key(x[0], x[1]))[0][0]
+
+        # If this host appears in smallmain_full (and is not a known adult host), keep it SFW
+        if hk in KNOWN_ADULT_HOSTS:
+            is_adult = True
+        elif hk in sfw_smallmain_hosts:
+            is_adult = False
+        else:
+            is_adult = any(e["is_adult"] for e in eps)
+
+        is_shorts = (not is_adult) and (
+            (hk in KNOWN_SHORTS_HOSTS) or any(e["is_shorts"] for e in eps)
+        )
+
+        merged_urls = sorted({e["url"] for e in eps if e["url"] != winner["url"]})
+        rec = {
+            "key": make_stable_key(hk),
+            "host": hk,
+            "name": best_name,
+            "url": winner["url"],
+            "is_adult": is_adult,
+            "is_shorts": is_shorts,
+            "upstreams": all_upstreams,
+            "repos": all_repos,
+            "consensus_count": len(all_repos),
+            "merged_urls": merged_urls,
+        }
+        merged_records.append(rec)
+
+        if merged_urls:
+            dedup_audit.append({
+                "host": hk,
+                "kept": winner["url"],
+                "name": best_name,
+                "category": "adult" if is_adult else ("shorts" if is_shorts else "sfw"),
+                "merged_away": merged_urls,
+            })
+
+    live_sources = sorted(live_by_url.values(), key=lambda x: (x["name"], x["url"]))
+
+    meta = {
+        "raw_vod_rows": raw_vod_rows,
+        "unique_url_endpoints": len(endpoints),
+        "raw_live_rows": raw_live_rows,
+        "skipped_unhealthy_rows": skipped_unhealthy_rows,
+        "xml_only_dropped": xml_only_dropped,
+        "dedup_audit": dedup_audit,
+        "upstream_status": upstream_status,
+    }
+    return merged_records, live_sources, meta
+
+
+def record_sort_key(rec: dict):
+    """Objective, 100% deterministic ordering: higher independent upstream consensus first, then host."""
+    return (-rec["consensus_count"], rec["host"])
 
 
 def to_eshow_db(records: list) -> dict:
+    """Clean e-show db.json format without overriding e-show's built-in lib/site-profiles."""
     sites = []
     seen_keys = set()
     for r in records:
-        key = make_stable_key(r["url"])
+        key = r["key"]
         while key in seen_keys:
             key += "_2"
         seen_keys.add(key)
-        tier = effective_tier(r)
-        prof = dict(r.get("profile") or {})
-        entry = {
+        sites.append({
             "key": key,
             "name": format_display_name(r),
             "api": r["url"],
-        }
-        out_prof = {"tier": tier}
-        res = prof.get("res") or r.get("detected_res") or ""
-        if res and not prof.get("rl"):
-            out_prof["res"] = res
-        elif prof.get("res"):
-            out_prof["res"] = prof["res"]
-        if prof.get("geo"):
-            out_prof["geo"] = 1
-        if prof.get("clip"):
-            out_prof["clip"] = 1
-        if prof.get("rl"):
-            out_prof["rl"] = 1
-        entry["ad_tier"] = tier
-        entry["profile"] = out_prof
-        sites.append(entry)
+        })
     return {"sites": sites}
 
 
@@ -763,7 +455,7 @@ def to_ouonnki_sub(records: list) -> list:
     items = []
     seen_ids = set()
     for r in records:
-        sid = make_stable_key(r["url"])
+        sid = r["key"]
         while sid in seen_ids:
             sid += "_2"
         seen_ids.add(sid)
@@ -784,59 +476,26 @@ def write_json(path: str, data):
 
 
 def main():
-    print("Fetching upstream source repositories...")
-    candidates, live_candidates, upstream_status = collect_sources()
-    print(f"Collected {len(candidates)} unique VOD endpoints, {len(live_candidates)} live M3U candidates.")
+    print("Fetching upstream source repositories (pure merge & host-level dedup mode)...")
+    records, live_sources, meta = collect_and_merge()
 
-    tested = []
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
-        futs = [ex.submit(test_vod, c) for c in candidates]
-        for f in as_completed(futs):
-            tested.append(f.result())
-
-    working = [r for r in tested if r["ok"]]
-    failed = [r for r in tested if not r["ok"]]
-
-    # Guardrail: don't overwrite dist/ if almost everything failed
-    if len(working) < 10:
-        print(f"ERROR: Only {len(working)} working sources found — aborting to protect existing dist/.", file=sys.stderr)
-        sys.exit(1)
-
-    sfw_candidates = [
-        r for r in working
-        if not r["is_adult"] and r.get("has_m3u8") and is_fresh_record(r, 90)
-    ]
-
-    low_quality_dropped = [r for r in sfw_candidates if not r["is_shorts"] and is_low_quality_drop(r)]
-    sfw_movies_raw = sorted(
-        [r for r in sfw_candidates if not r["is_shorts"] and not is_low_quality_drop(r)],
-        key=quality_sort_key,
+    sfw_movies = sorted(
+        [r for r in records if not r["is_adult"] and not r["is_shorts"]],
+        key=record_sort_key,
     )
-    shorts_raw = sorted(
-        [r for r in sfw_candidates if r["is_shorts"] and (r.get("m3u8_ok") or r.get("no_ad"))],
-        key=quality_sort_key,
+    shorts = sorted(
+        [r for r in records if not r["is_adult"] and r["is_shorts"]],
+        key=record_sort_key,
     )
-    if not shorts_raw:
-        shorts_raw = sorted([r for r in sfw_candidates if r["is_shorts"]], key=quality_sort_key)
-    adult_raw = sorted([r for r in working if r["is_adult"]], key=quality_sort_key)
+    adult = sorted(
+        [r for r in records if r["is_adult"]],
+        key=record_sort_key,
+    )
 
-    sfw_movies, dropped_movies = dedup_working_by_provider_and_cdn(sfw_movies_raw)
-    shorts, dropped_shorts = dedup_working_by_provider_and_cdn(shorts_raw)
-    adult, dropped_adult = dedup_working_by_provider_and_cdn(adult_raw)
-    deduped_mirrors_dropped = dropped_movies + dropped_shorts + dropped_adult
-
-    sfw_lite = build_lite_selection(sfw_movies)
-    # Full SFW keeps all curated non-junk movies + verified shorts
+    # `lite`: objective multi-upstream consensus SFW VOD hosts (>= 2 independent upstream repos)
+    sfw_lite = [r for r in sfw_movies if r["consensus_count"] >= MIN_CONSENSUS_FOR_LITE]
     sfw_full = sfw_movies + shorts
     full_plus18 = sfw_full + adult
-
-    # Test Live M3U
-    live_tested = []
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        futs = [ex.submit(test_live, c) for c in live_candidates]
-        for f in as_completed(futs):
-            live_tested.append(f.result())
-    live_ok = sorted([x for x in live_tested if x["ok"]], key=lambda x: x["latency_ms"] or 99999)
 
     # Write e-show outputs
     write_json(os.path.join(DIST_DIR, "eshow-lite.json"), to_eshow_db(sfw_lite))
@@ -853,58 +512,60 @@ def main():
     write_json(os.path.join(DIST_DIR, "ouonnki-adult.json"), to_ouonnki_sub(adult))
 
     # Write Live M3U list
-    write_json(os.path.join(DIST_DIR, "live-sources.json"), live_ok)
+    write_json(os.path.join(DIST_DIR, "live-sources.json"), live_sources)
 
-    # Write report
-    report = {
-        "updated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "upstreams": upstream_status,
+    merged_variant_urls = sum(len(r["merged_urls"]) for r in records)
+
+    report_path = os.path.join(DIST_DIR, "report.json")
+    report_body = {
+        "mode": "pure_merge_and_host_dedup",
+        "upstreams": meta["upstream_status"],
         "stats": {
-            "total_tested": len(tested),
-            "working": len(working),
-            "failed": len(failed),
-            "low_quality_dropped": len(low_quality_dropped),
-            "deduped_mirrors_dropped": deduped_mirrors_dropped,
+            "raw_vod_rows": meta["raw_vod_rows"],
+            "unique_url_endpoints": meta["unique_url_endpoints"],
+            "merged_same_host_variants": merged_variant_urls,
+            "xml_only_dropped": len(meta["xml_only_dropped"]),
+            "skipped_unhealthy_upstream_rows": meta["skipped_unhealthy_rows"],
             "sfw_lite": len(sfw_lite),
             "sfw_movies": len(sfw_movies),
             "shorts": len(shorts),
             "sfw_full": len(sfw_full),
             "adult": len(adult),
             "full_plus18": len(full_plus18),
-            "live_ok": len(live_ok),
+            "live_sources": len(live_sources),
         },
-        "curated_sfw_lite": [
+        "lite_consensus_sources": [
             {
+                "key": r["key"],
                 "name": format_display_name(r),
                 "url": r["url"],
-                "tier": effective_tier(r),
-                "bucket": quality_bucket(r),
-                "search_ok": r["search_ok"],
-                "m3u8_ok": r["m3u8_ok"],
-                "geo": bool((r.get("profile") or {}).get("geo")),
-                "res": (r.get("profile") or {}).get("res") or r.get("detected_res") or "",
-                "cdn_host": r["cdn_host"],
-                "latency_ms": r["latency_ms"],
+                "consensus_count": r["consensus_count"],
+                "repos": r["repos"],
             }
             for r in sfw_lite
         ],
-        "low_quality_dropped_list": [
-            {"name": r["name"], "url": r["url"], "tier": effective_tier(r), "search_ok": r["search_ok"], "m3u8_ok": r["m3u8_ok"], "cdn_host": r["cdn_host"]}
-            for r in low_quality_dropped
-        ],
-        "failed_endpoints": [
-            {"name": r["name"], "url": r["url"], "error": r["error"], "upstreams": r["upstreams"]}
-            for r in failed
-        ],
+        "same_host_dedup_merges": meta["dedup_audit"],
+        "xml_only_dropped": meta["xml_only_dropped"],
     }
-    write_json(os.path.join(DIST_DIR, "report.json"), report)
 
-    print("\n=== SYNC COMPLETE ===")
+    # Keep previous timestamp when report content is unchanged so CI avoids no-op commits
+    updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if os.path.exists(report_path):
+        try:
+            with open(report_path, "r", encoding="utf-8") as f:
+                prev = json.load(f)
+            prev_ts = prev.pop("updated_at_utc", None)
+            if prev == report_body and prev_ts:
+                updated_at = prev_ts
+        except Exception:
+            pass
+
+    report = {"updated_at_utc": updated_at, **report_body}
+    write_json(report_path, report)
+
+    print("\n=== MERGE & DEDUP COMPLETE ===")
     for k, v in report["stats"].items():
         print(f"  {k}: {v}")
-    print("\n=== CURATED SFW LITE ===")
-    for it in report["curated_sfw_lite"]:
-        print(f"  [B{it['bucket']} {it['tier']:7s}] srch={int(it['search_ok'])} m3u8={int(it['m3u8_ok'])} geo={int(it['geo'])} {it['res']:5s} {it['name']:18s} | {it['url']} (cdn={it['cdn_host']})")
 
 
 if __name__ == "__main__":

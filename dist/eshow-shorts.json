@@ -1,14 +1,9 @@
 {
   "sites": [
     {
-      "key": "jipinvip1_com_bd37b0",
+      "key": "jipinvip1_com",
       "name": "📱 新极品资源站",
-      "api": "https://jipinvip1.com/api.php/provide/vod",
-      "ad_tier": "noburn",
-      "profile": {
-        "tier": "noburn",
-        "res": "720p"
-      }
+      "api": "https://jipinvip1.com/api.php/provide/vod"
     }
   ]
 }
