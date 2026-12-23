@@ -9,15 +9,6 @@
         "tier": "noburn",
         "res": "720p"
       }
-    },
-    {
-      "key": "fqzy_me_c2c8c3",
-      "name": "📱 番茄资源站",
-      "api": "https://fqzy.me/api.php/provide/vod",
-      "ad_tier": "unknown",
-      "profile": {
-        "tier": "unknown"
-      }
     }
   ]
 }

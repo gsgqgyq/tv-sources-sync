@@ -43,6 +43,15 @@
       }
     },
     {
+      "key": "fqzy_me_c2c8c3",
+      "name": "🎬 番茄资源站",
+      "api": "https://fqzy.me/api.php/provide/vod",
+      "ad_tier": "unknown",
+      "profile": {
+        "tier": "unknown"
+      }
+    },
+    {
       "key": "bhziyuan_com_e80270",
       "name": "🎬 百花资源站",
       "api": "https://bhziyuan.com/api.php/provide/vod",
@@ -50,6 +59,17 @@
       "profile": {
         "tier": "unknown",
         "res": "sd"
+      }
+    },
+    {
+      "key": "bfzyapi_com_63feeb",
+      "name": "✨ 暴风资源",
+      "api": "https://bfzyapi.com/api.php/provide/vod",
+      "ad_tier": "noburn",
+      "profile": {
+        "tier": "noburn",
+        "res": "1080p",
+        "geo": 1
       }
     },
     {
@@ -65,19 +85,8 @@
       }
     },
     {
-      "key": "bfzyapi_com_63feeb",
-      "name": "✨ 暴风资源",
-      "api": "https://bfzyapi.com/api.php/provide/vod",
-      "ad_tier": "noburn",
-      "profile": {
-        "tier": "noburn",
-        "res": "1080p",
-        "geo": 1
-      }
-    },
-    {
       "key": "api_ffzyapi_com_0cdf4a",
-      "name": "🎌 非凡资源",
+      "name": "✨ 非凡资源",
       "api": "https://api.ffzyapi.com/api.php/provide/vod",
       "ad_tier": "noburn",
       "profile": {
@@ -118,9 +127,9 @@
       }
     },
     {
-      "key": "mdzyapi_com_3bef6d",
-      "name": "🎬 魔都资源(b)",
-      "api": "https://mdzyapi.com/api.php/provide/vod",
+      "key": "www_mdzyapi_com_a8fedf",
+      "name": "🎬 魔都资源",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -128,9 +137,9 @@
       }
     },
     {
-      "key": "jyzyapi_com_2ad9c5",
-      "name": "🎬 金鹰资源",
-      "api": "https://jyzyapi.com/api.php/provide/vod",
+      "key": "jyzyapi_com_0b70e6",
+      "name": "🎬 金鹰资源采集网",
+      "api": "https://jyzyapi.com/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -138,9 +147,9 @@
       }
     },
     {
-      "key": "www_hongniuzy2_com_49f593",
-      "name": "🎬 红牛资源",
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "key": "www_hongniuzy2_com_0388de",
+      "name": "🎬 红牛资源(hls)",
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -178,6 +187,16 @@
       }
     },
     {
+      "key": "www_huyaapi_com_27bc68",
+      "name": "📺 虎牙资源",
+      "api": "https://www.huyaapi.com/api.php/provide/vod",
+      "ad_tier": "ads",
+      "profile": {
+        "tier": "ads",
+        "res": "1080p"
+      }
+    },
+    {
       "key": "api_guangsuapi_com_462ef6",
       "name": "🎬 光速资源",
       "api": "https://api.guangsuapi.com/api.php/provide/vod",
@@ -189,19 +208,9 @@
       }
     },
     {
-      "key": "www_huyaapi_com_27bc68",
-      "name": "📺 虎牙资源",
-      "api": "https://www.huyaapi.com/api.php/provide/vod",
-      "ad_tier": "ads",
-      "profile": {
-        "tier": "ads",
-        "res": "1080p"
-      }
-    },
-    {
-      "key": "ikunzyapi_com_bdfa59",
-      "name": "🎬 IK",
-      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8",
+      "key": "ikunzyapi_com_ba7926",
+      "name": "🎬 iKun资源",
+      "api": "https://ikunzyapi.com/api.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -231,9 +240,9 @@
       }
     },
     {
-      "key": "api_xinlangapi_com_1155e2",
-      "name": "📺 新浪资源",
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "key": "api_1080zyku_com_2d50e7",
+      "name": "🎬 神马云",
+      "api": "https://api.1080zyku.com/inc/apijson.php",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -242,9 +251,9 @@
       }
     },
     {
-      "key": "api_1080zyku_com_2d50e7",
-      "name": "🎌 神马云",
-      "api": "https://api.1080zyku.com/inc/apijson.php",
+      "key": "api_xinlangapi_com_1155e2",
+      "name": "📺 新浪资源",
+      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
       "ad_tier": "ads",
       "profile": {
         "tier": "ads",
@@ -263,9 +272,9 @@
       }
     },
     {
-      "key": "tyyszy_com_14fc64",
-      "name": "🎬 天涯资源",
-      "api": "https://tyyszy.com/api.php/provide/vod",
+      "key": "tyyszyapi_com_a1bcf0",
+      "name": "🎬 天涯影视",
+      "api": "https://tyyszyapi.com/api.php/provide/vod",
       "ad_tier": "unknown",
       "profile": {
         "tier": "unknown",
@@ -290,15 +299,6 @@
       "profile": {
         "tier": "noburn",
         "res": "720p"
-      }
-    },
-    {
-      "key": "fqzy_me_c2c8c3",
-      "name": "📱 番茄资源站",
-      "api": "https://fqzy.me/api.php/provide/vod",
-      "ad_tier": "unknown",
-      "profile": {
-        "tier": "unknown"
       }
     }
   ]

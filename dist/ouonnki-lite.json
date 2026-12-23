@@ -24,15 +24,15 @@
     "isEnabled": true
   },
   {
-    "id": "bhziyuan_com_e80270",
-    "name": "🎬 百花资源站",
-    "url": "https://bhziyuan.com/api.php/provide/vod",
+    "id": "fqzy_me_c2c8c3",
+    "name": "🎬 番茄资源站",
+    "url": "https://fqzy.me/api.php/provide/vod",
     "isEnabled": true
   },
   {
-    "id": "caiji_dyttzyapi_com_a758bb",
-    "name": "✨ 电影天堂",
-    "url": "https://caiji.dyttzyapi.com/api.php/provide/vod",
+    "id": "bhziyuan_com_e80270",
+    "name": "🎬 百花资源站",
+    "url": "https://bhziyuan.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -42,8 +42,14 @@
     "isEnabled": true
   },
   {
+    "id": "caiji_dyttzyapi_com_a758bb",
+    "name": "✨ 电影天堂",
+    "url": "https://caiji.dyttzyapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
     "id": "api_ffzyapi_com_0cdf4a",
-    "name": "🎌 非凡资源",
+    "name": "✨ 非凡资源",
     "url": "https://api.ffzyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
@@ -66,33 +72,27 @@
     "isEnabled": true
   },
   {
-    "id": "mdzyapi_com_3bef6d",
-    "name": "🎬 魔都资源(b)",
-    "url": "https://mdzyapi.com/api.php/provide/vod",
+    "id": "www_mdzyapi_com_a8fedf",
+    "name": "🎬 魔都资源",
+    "url": "https://www.mdzyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
-    "id": "jyzyapi_com_2ad9c5",
-    "name": "🎬 金鹰资源",
-    "url": "https://jyzyapi.com/api.php/provide/vod",
+    "id": "jyzyapi_com_0b70e6",
+    "name": "🎬 金鹰资源采集网",
+    "url": "https://jyzyapi.com/provide/vod",
     "isEnabled": true
   },
   {
-    "id": "www_hongniuzy2_com_49f593",
-    "name": "🎬 红牛资源",
-    "url": "https://www.hongniuzy2.com/api.php/provide/vod",
+    "id": "www_hongniuzy2_com_0388de",
+    "name": "🎬 红牛资源(hls)",
+    "url": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8",
     "isEnabled": true
   },
   {
     "id": "360zyzz_com_426223",
     "name": "📺 360 资源",
     "url": "https://360zyzz.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "iqiyizyapi_com_db5eab",
-    "name": "📺 爱奇艺",
-    "url": "https://iqiyizyapi.com/api.php/provide/vod",
     "isEnabled": true
   }
 ]
