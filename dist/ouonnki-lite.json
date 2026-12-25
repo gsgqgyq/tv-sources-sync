@@ -7,7 +7,7 @@
   },
   {
     "id": "api_apibdzy_com",
-    "name": "🎬 百度云zy",
+    "name": "🎬 百度云资源",
     "url": "https://api.apibdzy.com/api.php/provide/vod",
     "isEnabled": true
   },
@@ -84,18 +84,6 @@
     "isEnabled": true
   },
   {
-    "id": "360zyzz_com",
-    "name": "📺 360 资源",
-    "url": "https://360zyzz.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_ffzyapi_com",
-    "name": "🎬 非凡资源",
-    "url": "https://api.ffzyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "api_maoyanapi_top",
     "name": "🎬 猫眼资源",
     "url": "https://api.maoyanapi.top/api.php/provide/vod",
@@ -105,30 +93,6 @@
     "id": "api_ukuapi88_com",
     "name": "📺 U酷影视",
     "url": "https://api.ukuapi88.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_wujinapi_cc",
-    "name": "🎬 wujinapi无尽",
-    "url": "https://api.wujinapi.cc/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_wujinapi_com",
-    "name": "🎬 无尽影视",
-    "url": "https://api.wujinapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_wujinapi_net",
-    "name": "🎬 无尽资源3",
-    "url": "https://api.wujinapi.net/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_zuidapi_com",
-    "name": "🎬 最大资源",
-    "url": "https://api.zuidapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -144,21 +108,9 @@
     "isEnabled": true
   },
   {
-    "id": "caiji_moduapi_cc",
-    "name": "🎌 魔都动漫",
-    "url": "https://caiji.moduapi.cc/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "hhzyapi_com",
     "name": "🎬 豪华资源",
     "url": "https://hhzyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "hongniuzy3_com",
-    "name": "🎬 红牛资源",
-    "url": "https://www.hongniuzy3.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -169,14 +121,8 @@
   },
   {
     "id": "ikunzyapi_com",
-    "name": "🎬 IK",
+    "name": "🎬 爱坤资源",
     "url": "https://ikunzyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "jinyingzy_com",
-    "name": "📺 金鹰点播",
-    "url": "https://jinyingzy.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -204,9 +150,9 @@
     "isEnabled": true
   },
   {
-    "id": "tyyszy_com",
-    "name": "🎬 天涯资源",
-    "url": "https://tyyszy.com/api.php/provide/vod",
+    "id": "caiji_xgzyapi_com",
+    "name": "🎬 西瓜资源",
+    "url": "https://caiji.xgzyapi.com/api.php/provide/vod",
     "isEnabled": true
   }
 ]

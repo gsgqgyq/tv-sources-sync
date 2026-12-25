@@ -7,7 +7,7 @@
   },
   {
     "id": "api_apibdzy_com",
-    "name": "🎬 百度云zy",
+    "name": "🎬 百度云资源",
     "url": "https://api.apibdzy.com/api.php/provide/vod",
     "isEnabled": true
   },
@@ -84,18 +84,6 @@
     "isEnabled": true
   },
   {
-    "id": "360zyzz_com",
-    "name": "📺 360 资源",
-    "url": "https://360zyzz.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_ffzyapi_com",
-    "name": "🎬 非凡资源",
-    "url": "https://api.ffzyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "api_maoyanapi_top",
     "name": "🎬 猫眼资源",
     "url": "https://api.maoyanapi.top/api.php/provide/vod",
@@ -105,30 +93,6 @@
     "id": "api_ukuapi88_com",
     "name": "📺 U酷影视",
     "url": "https://api.ukuapi88.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_wujinapi_cc",
-    "name": "🎬 wujinapi无尽",
-    "url": "https://api.wujinapi.cc/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_wujinapi_com",
-    "name": "🎬 无尽影视",
-    "url": "https://api.wujinapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_wujinapi_net",
-    "name": "🎬 无尽资源3",
-    "url": "https://api.wujinapi.net/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_zuidapi_com",
-    "name": "🎬 最大资源",
-    "url": "https://api.zuidapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -144,21 +108,9 @@
     "isEnabled": true
   },
   {
-    "id": "caiji_moduapi_cc",
-    "name": "🎌 魔都动漫",
-    "url": "https://caiji.moduapi.cc/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "hhzyapi_com",
     "name": "🎬 豪华资源",
     "url": "https://hhzyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "hongniuzy3_com",
-    "name": "🎬 红牛资源",
-    "url": "https://www.hongniuzy3.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -169,14 +121,8 @@
   },
   {
     "id": "ikunzyapi_com",
-    "name": "🎬 IK",
+    "name": "🎬 爱坤资源",
     "url": "https://ikunzyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "jinyingzy_com",
-    "name": "📺 金鹰点播",
-    "url": "https://jinyingzy.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -204,12 +150,6 @@
     "isEnabled": true
   },
   {
-    "id": "tyyszy_com",
-    "name": "🎬 天涯资源",
-    "url": "https://tyyszy.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "154_219_117_232_9981",
     "name": "🎬 建安资源站",
     "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod",
@@ -225,12 +165,6 @@
     "id": "api_okzyw_net",
     "name": "🎬 OK资源",
     "url": "https://api.okzyw.net/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_ukuapi_com",
-    "name": "📺 U酷资源",
-    "url": "https://api.ukuapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -265,26 +199,14 @@
   },
   {
     "id": "cdn_dzzyapi_com",
-    "name": "🎬 大众资源采集接口",
+    "name": "🎬 大众资源",
     "url": "https://cdn.dzzyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "cj_ffzyapi_com",
-    "name": "🎬 非凡资源",
-    "url": "https://cj.ffzyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
     "id": "cj_lzcaiji_com",
     "name": "🎬 量子资源",
     "url": "https://cj.lzcaiji.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "cj_lziapi_com",
-    "name": "🎬 量子影视",
-    "url": "https://cj.lziapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -306,39 +228,15 @@
     "isEnabled": true
   },
   {
-    "id": "haohuazy_com",
-    "name": "🎬 豪华资源站",
-    "url": "https://haohuazy.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "huyazy_net",
-    "name": "📺 虎牙资源站",
-    "url": "https://huyazy.net/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "mtzy5_com",
-    "name": "🎬 茅台资源站",
-    "url": "https://mtzy5.com/api.php/provide/vod",
+    "id": "lehootv_com",
+    "name": "🎬 乐活影视",
+    "url": "https://lehootv.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
     "id": "mujiziyuan_com",
-    "name": "🎬 母鸡资源(主站)",
-    "url": "https://mujiziyuan.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "mujiziyuan00_com",
     "name": "🎬 母鸡资源",
-    "url": "https://mujiziyuan00.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "mujiziyuan01_com",
-    "name": "🎬 母鸡资源(镜像)",
-    "url": "https://mujiziyuan01.com/api.php/provide/vod",
+    "url": "https://mujiziyuan.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -348,21 +246,9 @@
     "isEnabled": true
   },
   {
-    "id": "subocaiji_com",
-    "name": "🎬 速播资源",
-    "url": "https://subocaiji.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "suoniapi_com",
     "name": "🎬 索尼资源",
     "url": "https://suoniapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "suonizy_net",
-    "name": "🎬 索尼采集站",
-    "url": "https://suonizy.net/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -372,20 +258,152 @@
     "isEnabled": true
   },
   {
+    "id": "zpsps_com",
+    "name": "🎬 宝片资源",
+    "url": "https://zpsps.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "caiji_xgzyapi_com",
+    "name": "🎬 西瓜资源",
+    "url": "https://caiji.xgzyapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "360zyzz_com",
+    "name": "📺 360 资源 (备用1)",
+    "url": "https://360zyzz.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_ffzyapi_com",
+    "name": "🎬 非凡资源 (备用1)",
+    "url": "https://api.ffzyapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_wujinapi_cc",
+    "name": "🎬 无尽资源 (备用1)",
+    "url": "https://api.wujinapi.cc/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_wujinapi_com",
+    "name": "🎬 无尽影视 (备用2)",
+    "url": "https://api.wujinapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_wujinapi_net",
+    "name": "🎬 无尽资源3 (备用3)",
+    "url": "https://api.wujinapi.net/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_zuidapi_com",
+    "name": "🎬 最大资源 (备用1)",
+    "url": "https://api.zuidapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "caiji_moduapi_cc",
+    "name": "🎌 魔都动漫 (备用1)",
+    "url": "https://caiji.moduapi.cc/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "hongniuzy3_com",
+    "name": "🎬 红牛资源 (备用1)",
+    "url": "https://www.hongniuzy3.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "jinyingzy_com",
+    "name": "📺 金鹰点播 (备用1)",
+    "url": "https://jinyingzy.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "tyyszy_com",
+    "name": "🎬 天涯资源 (备用1)",
+    "url": "https://tyyszy.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_ukuapi_com",
+    "name": "📺 U酷资源 (备用1)",
+    "url": "https://api.ukuapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "cj_ffzyapi_com",
+    "name": "🎬 非凡资源 (备用2)",
+    "url": "https://cj.ffzyapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "cj_lziapi_com",
+    "name": "🎬 量子影视 (备用1)",
+    "url": "https://cj.lziapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "haohuazy_com",
+    "name": "🎬 豪华资源站 (备用1)",
+    "url": "https://haohuazy.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "huyazy_net",
+    "name": "📺 虎牙资源站 (备用1)",
+    "url": "https://huyazy.net/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "mtzy5_com",
+    "name": "🎬 茅台资源站 (备用1)",
+    "url": "https://mtzy5.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "mujiziyuan00_com",
+    "name": "🎬 母鸡资源 (备用1)",
+    "url": "https://mujiziyuan00.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "mujiziyuan01_com",
+    "name": "🎬 母鸡资源 (备用2)",
+    "url": "https://mujiziyuan01.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "subocaiji_com",
+    "name": "🎬 速播资源 (备用1)",
+    "url": "https://subocaiji.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "suonizy_net",
+    "name": "🎬 索尼采集站 (备用1)",
+    "url": "https://suonizy.net/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
     "id": "xsd_sdzyapi_com",
-    "name": "🎬 闪电资源",
+    "name": "🎬 闪电资源 (备用1)",
     "url": "https://xsd.sdzyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
     "id": "yhzy_cc",
-    "name": "🎌 樱花资源ᴴ",
+    "name": "🎌 樱花资源ᴴ (备用1)",
     "url": "https://yhzy.cc/api.php/provide/vod",
     "isEnabled": true
   },
   {
     "id": "yonghu_ffzyapi8_com",
-    "name": "🎬 无广1线 (非凡)",
+    "name": "🎬 无广1线 (非凡) (备用3)",
     "url": "https://yonghu.ffzyapi8.com/api.php/provide/vod/from/ffm3u8/at/json",
     "isEnabled": true
   },

@@ -1,0 +1,24 @@
+{
+  "notes": "Personal curated CMS overrides loaded automatically by sync_sources.py (survives daily upstream syncs).",
+  "add": [
+    {
+      "name": "西瓜资源",
+      "url": "https://caiji.xgzyapi.com/api.php/provide/vod",
+      "is_adult": false,
+      "is_shorts": false,
+      "include_in_lite": true,
+      "targets": ["eshow", "ouonnki"],
+      "note": "支持wd搜索、3000k HLS无插播切片、ACAO:*，三大上游未收录"
+    },
+    {
+      "name": "无双资源",
+      "url": "https://api.wsyzy.net/api.php/provide/vod",
+      "is_adult": false,
+      "is_shorts": false,
+      "include_in_lite": false,
+      "targets": ["eshow"],
+      "note": "接口返回暂不支持搜索，仅进e-show供TitleIndex分页索引；如需进OuonnkiTV可将ouonnki加入targets"
+    }
+  ],
+  "exclude_hosts": []
+}

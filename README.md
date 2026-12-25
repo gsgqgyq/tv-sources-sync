@@ -3,7 +3,8 @@
 纯粹的上游影视点播源与直播源**聚合、去重、分类与格式转换**同步仓库。
 
 - **不做第三方采集站探活**：各上游仓库本身已做每日 / 每 6 小时测活，本仓库避免在 GitHub Actions 海外机房误杀国内直连源或触发 429 限流。
-- **保留不同域名的镜像源**：仅合并同一主机下的冗余写法（`http`/`https`、`www.`、尾斜杠、`/from/xxx`、`/at/json`、旧版 XML 路径），保留不同域名的独立镜像以便抗封锁与容灾。
+- **保留不同域名的镜像源，主备分层清晰**：仅合并同一主机下的冗余写法（`http`/`https`、`www.`、尾斜杠、`/from/xxx`、`/at/json`、旧版 XML 路径）；同品牌多镜像家族（如 `wujin`/`ffzy`/`360zy`/`hongniu` 等）在 `lite` 中仅保留 1 个主站，在 `full` 中主站置前、备用域排后并标注 `(备用N)`。
+- **个人精选覆写持久化（`custom_sources.json`）**：可在仓库根目录维护 `custom_sources.json`（`add` / `exclude_hosts`），支持按 `targets`（`eshow` / `ouonnki`）和 `include_in_lite` 精细分发，每日自动同步时自动合并保留，不会丢失。
 - **不覆盖下游官方档案**：给 e-show 输出干净的 `{"key", "name", "api"}`，直接命中 e-show 内置持续更新的 `lib/site-profiles/profiles.json`。
 - **100% 确定性输出**：按独立上游共识数与规范主机名排序，上游未变动时不产生无意义提交。
 
