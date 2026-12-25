@@ -68,7 +68,7 @@
   {
     "id": "fhapi9_com",
     "name": "🔞 番号资源站",
-    "url": "http://fhapi9.com/api.php/provide/vod",
+    "url": "https://fhapi9.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -138,33 +138,15 @@
     "isEnabled": true
   },
   {
-    "id": "beiyong_slapibf_com",
-    "name": "🔞 森林资源",
-    "url": "https://beiyong.slapibf.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "ckzy_me",
     "name": "🔞 CK-资源",
     "url": "https://ckzy.me/api.php/provide/vod",
     "isEnabled": true
   },
   {
-    "id": "ckzy1_com",
-    "name": "🔞 CK资源",
-    "url": "https://www.ckzy1.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "gdlsp_com",
     "name": "🔞 香X儿资源站",
     "url": "https://www.gdlsp.com/api/json.php",
-    "isEnabled": true
-  },
-  {
-    "id": "hsckzy_xyz",
-    "name": "🔞 黄色仓库",
-    "url": "https://hsckzy.xyz/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -198,18 +180,6 @@
     "isEnabled": true
   },
   {
-    "id": "xingba111_com",
-    "name": "🔞 杏吧资源",
-    "url": "https://xingba111.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "xingba222_com",
-    "name": "🔞 杏吧资源",
-    "url": "https://xingba222.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "xrbsp_com",
     "name": "🔞 X水机资源站",
     "url": "https://www.xrbsp.com/api/json.php",
@@ -225,6 +195,36 @@
     "id": "xxibaozyw_com",
     "name": "🔞 细胞网资源站",
     "url": "https://www.xxibaozyw.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "beiyong_slapibf_com",
+    "name": "🔞 森林资源 (备用1)",
+    "url": "https://beiyong.slapibf.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "ckzy1_com",
+    "name": "🔞 CK资源 (备用1)",
+    "url": "https://www.ckzy1.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "hsckzy_xyz",
+    "name": "🔞 黄色仓库 (备用1)",
+    "url": "https://hsckzy.xyz/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "xingba111_com",
+    "name": "🔞 杏吧资源 (备用1)",
+    "url": "https://xingba111.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "xingba222_com",
+    "name": "🔞 杏吧资源 (备用2)",
+    "url": "https://xingba222.com/api.php/provide/vod",
     "isEnabled": true
   }
 ]

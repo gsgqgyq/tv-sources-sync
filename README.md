@@ -19,6 +19,15 @@
 2. [rss1126/libretv-sources](https://github.com/rss1126/libretv-sources)（VOD 补充 + 国内/海外 M3U 直播源）
 3. [mylazily/ziyuanzhan](https://github.com/mylazily/ziyuanzhan)（每 6 小时监测的在线资源站清单）
 
+## 图标优先级图例
+
+所有源按推荐优先级排序并统一标注简洁图标，一眼区分主力与备用：
+
+- `🟢` **首选推荐**（低广告/高口碑主站：`preferred_families` 与 `include_in_lite` 精选）
+- `🔵` **主力稳定**（被 ≥2 个独立上游共同收录的主站）
+- `⚪` **补充 / 备用**（单上游补充站、短剧、`无双资源` 及标注 `(备用N)` 的镜像域名）
+- `🔞` **成人独立分包**（主站置前，镜像域名同样标注 `(备用N)`）
+
 ## 输出文件清单（`dist/`）
 
 - GitHub Raw 前缀：`https://raw.githubusercontent.com/gsgqgyq/tv-sources-sync/main/dist/`
@@ -28,18 +37,24 @@
 
 | 文件 | 说明 | 推荐场景 |
 | :--- | :--- | :--- |
-| `dist/ouonnki-lite.json` | 多上游共识版（被 ≥2 个独立上游仓库同时收录的纯净源） | **日常主力**，客观精选、纯净无 18+ |
-| `dist/ouonnki-full.json` | 全量合并去重版（纯净影视 + 短剧，保留各镜像域，无 18+） | 找冷门片/备用镜像兜底 |
+| `dist/ouonnki-lite.json` | 精选主力版（`🟢` + `🔵` 主站，零重复品牌镜像） | 追求极速精简 |
+| `dist/ouonnki-primary.json` | **全品牌唯一主站版**（保留全部独立品牌，去掉纯重复备用域） | **日常主力推荐**，搜全且快、无重复 |
+| `dist/ouonnki-primary-plus18.json` | 全品牌唯一主站版（含 18+ 主站） | 一条订阅、零重复镜像 |
+| `dist/ouonnki-full.json` | 全量合并去重版（含 `(备用N)` 镜像域，主站置前） | 找冷门片/备用镜像兜底 |
 | `dist/ouonnki-shorts.json` | 独立短剧源分包 | 单独开关短剧 |
-| `dist/ouonnki-adult.json` | 独立 18+ 分包 | 单独开关，不污染普通搜索 |
+| `dist/ouonnki-adult.json` | 独立 18+ 分包（含 eTLD+1 归族与 `(备用N)` 标注） | 单独开关，不污染普通搜索 |
 | `dist/ouonnki-full-plus18.json` | 全量合集（含 18+，已跨组去重） | 一条订阅全包 |
 
 ### 2. 给 e-show（填入 `REMOTE_DB_URL` 或本地 `db.json`）
 
+注：所有 `(备用N)` 镜像均已自动写入 `"search": true`，`e-show` `TitleIndex` 会自动跳过重复建索引。
+
 | 文件 | 说明 |
 | :--- | :--- |
-| `dist/eshow-lite.json` | 多上游共识版（≥2 个独立上游同时收录，纯净无 18+） |
-| `dist/eshow-full.json` | 全量合并去重版（纯净无 18+，保留镜像域） |
+| `dist/eshow-lite.json` | 精选主力版（`🟢` + `🔵` 主站，纯净无 18+） |
+| `dist/eshow-primary.json` | 全品牌唯一主站版（纯净无 18+，零重复镜像） |
+| `dist/eshow-primary-plus18.json` | 全品牌唯一主站版（含 18+ 主站） |
+| `dist/eshow-full.json` | 全量合并去重版（纯净无 18+，保留备用镜像域） |
 | `dist/eshow-shorts.json` | 短剧专用配置（可直接用作 `SHORTS_SITES_FILE`） |
 | `dist/eshow-adult.json` | 独立 18+ 分包 |
 | `dist/eshow-full-plus18.json` | 全量含 18+ |

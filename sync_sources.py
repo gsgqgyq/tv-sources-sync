@@ -53,12 +53,52 @@ UPSTREAM_REPO = {
 NAME_NORMALIZATION_MAP = {
     "IK": "爱坤资源",
     "wujinapi无尽": "无尽资源",
+    "无尽影视": "无尽资源",
+    "无尽资源3": "无尽资源",
     "百度云zy": "百度云资源",
+    "非凡资源站": "非凡资源",
+    "茅台资源站": "茅台资源",
+    "豪华资源站": "豪华资源",
+    "虎牙资源站": "虎牙资源",
+    "索尼采集站": "索尼资源",
+    "360 资源": "360资源",
+}
+
+DEFAULT_PREFERRED_FAMILIES = [
+    "ffzy",
+    "bfzy",
+    "rycj",
+    "dytt",
+    "liangzi",
+    "xigua",
+    "ikun",
+    "wujin",
+    "jisu",
+    "yinghua",
+    "modu_anime",
+]
+
+KNOWN_HTTPS_HOSTS = {
+    "caiji.dyttzyapi.com",
+    "fhapi9.com",
+}
+
+TWO_PART_SUFFIXES = {
+    "com.cn", "net.cn", "org.cn", "gov.cn", "edu.cn",
+    "co.uk", "org.uk", "ac.uk",
+    "com.hk", "com.tw", "org.tw",
 }
 
 PROVIDER_FAMILY_RULES = [
+    # SFW canonical provider families
     ("wujin", ("wujinapi",)),
     ("ffzy", ("ffzy",)),
+    ("bfzy", ("bfzyapi",)),
+    ("rycj", ("rycjapi",)),
+    ("dytt", ("dyttzyapi",)),
+    ("xigua", ("xgzyapi",)),
+    ("ikun", ("ikunzyapi",)),
+    ("jisu", ("jszyapi",)),
     ("muji", ("mujiziyuan",)),
     ("360zy", ("360zy",)),
     ("hongniu", ("hongniuzy",)),
@@ -74,7 +114,12 @@ PROVIDER_FAMILY_RULES = [
     ("suoni", ("suoniapi", "suonizy")),
     ("liangzi", ("lzcaiji", "lziapi")),
     ("yinghua", ("apiyhzy", "yhzy")),
-    ("modu", ("mdzyapi", "moduapi")),
+    ("modu_anime", ("moduapi",)),
+    ("modu", ("mdzyapi",)),
+    # 18+ cross-domain families
+    ("xingba", ("xingba111", "xingba222")),
+    ("ckzy", ("ckzy.me", "ckzy1.com")),
+    ("hsck", ("hsckzy888", "hsckzy.xyz")),
 ]
 
 # Known adult hosts that occasionally appear in SFW upstream lists or lack adult tags upstream
@@ -133,9 +178,14 @@ def norm_url(url: str) -> str:
         return ""
     u = url.strip().rstrip("/")
     p = urllib.parse.urlsplit(u)
-    if p.scheme.lower() not in ("http", "https") or not p.netloc:
+    scheme = p.scheme.lower()
+    if scheme not in ("http", "https") or not p.netloc:
         return ""
-    return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/"), p.query, ""))
+    netloc = p.netloc.lower()
+    bare_host = netloc[4:] if netloc.startswith("www.") else netloc
+    if scheme == "http" and (netloc in KNOWN_HTTPS_HOSTS or bare_host in KNOWN_HTTPS_HOSTS):
+        scheme = "https"
+    return urllib.parse.urlunsplit((scheme, netloc, p.path.rstrip("/"), p.query, ""))
 
 
 def host_key_of(url: str) -> str:
@@ -161,22 +211,42 @@ def clean_name(name: str) -> str:
     return s or (name or "").strip()
 
 
+def registrable_domain(host: str) -> str:
+    """Return eTLD+1 root domain using stdlib rules (leaves raw IPv4 intact)."""
+    h = (host or "").lower().split(":", 1)[0].strip(".")
+    if not h:
+        return ""
+    if re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}", h):
+        return h
+    parts = h.split(".")
+    if len(parts) <= 2:
+        return h
+    last2 = ".".join(parts[-2:])
+    if last2 in TWO_PART_SUFFIXES and len(parts) >= 3:
+        return ".".join(parts[-3:])
+    return last2
+
+
 def provider_family_of(host: str, name: str = "") -> str:
     hl = (host or "").lower()
     for fam, tokens in PROVIDER_FAMILY_RULES:
         if any(tok in hl for tok in tokens):
             return fam
-    return hl
+    return registrable_domain(hl) or hl
 
 
 def load_custom_sources() -> dict:
     if not os.path.exists(CUSTOM_SOURCES_PATH):
-        return {"add": [], "exclude_hosts": []}
+        return {"add": [], "exclude_hosts": [], "preferred_families": list(DEFAULT_PREFERRED_FAMILIES)}
     with open(CUSTOM_SOURCES_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
+    pref = data.get("preferred_families")
+    if not isinstance(pref, list) or not pref:
+        pref = list(DEFAULT_PREFERRED_FAMILIES)
     return {
         "add": data.get("add") or [],
         "exclude_hosts": data.get("exclude_hosts") or [],
+        "preferred_families": [str(x).strip().lower() for x in pref if str(x).strip()],
     }
 
 
@@ -250,16 +320,14 @@ def format_display_name(rec: dict) -> str:
     base = clean_name(rec.get("name", ""))
     if rec.get("is_adult"):
         label = f"🔞 {base}"
-    elif rec.get("is_shorts"):
-        label = f"📱 {base}"
-    elif any(k in base for k in FOURK_KEYWORDS):
-        label = f"💎 {base}"
-    elif any(k.lower() in base.lower() for k in ANIME_KEYWORDS):
-        label = f"🎌 {base}"
-    elif any(k.lower() in base.lower() for k in TV_PLATFORM_KEYWORDS):
-        label = f"📺 {base}"
     else:
-        label = f"🎬 {base}"
+        tier = rec.get("priority_tier", 3)
+        if tier == 1:
+            label = f"🟢 {base}"
+        elif tier == 2:
+            label = f"🔵 {base}"
+        else:
+            label = f"⚪ {base}"
     if rec.get("is_mirror"):
         label = f"{label} (备用{rec.get('mirror_index', 1)})"
     return label
@@ -403,6 +471,7 @@ def collect_and_merge():
 
     # 5. Personal custom overrides (custom_sources.json)
     custom_cfg = load_custom_sources()
+    preferred_families = set(custom_cfg.get("preferred_families") or DEFAULT_PREFERRED_FAMILIES)
     exclude_hosts = {host_key_of(norm_url(h) or f"https://{h.strip()}") for h in (custom_cfg.get("exclude_hosts") or []) if h and str(h).strip()}
     custom_added = []
     custom_cnt = 0
@@ -527,14 +596,15 @@ def collect_and_merge():
                 "merged_away": merged_urls,
             })
 
-    # Assign primary vs backup mirror inside each SFW provider family
-    sfw_families = {}
+    # Assign primary vs backup mirror inside EACH provider family (SFW movies AND 18+ adult)
+    family_groups = {}
     for rec in merged_records:
-        if not rec["is_adult"] and not rec["is_shorts"]:
-            sfw_families.setdefault(rec["family"], []).append(rec)
+        if rec["is_shorts"]:
+            continue
+        family_groups.setdefault((rec["is_adult"], rec["family"]), []).append(rec)
 
     provider_family_mirrors = {}
-    for fam, members in sorted(sfw_families.items()):
+    for (is_ad, fam), members in sorted(family_groups.items()):
         if len(members) <= 1:
             continue
         members.sort(key=lambda r: (
@@ -548,10 +618,25 @@ def collect_and_merge():
         for idx, m in enumerate(members[1:], start=1):
             m["is_mirror"] = True
             m["mirror_index"] = idx
-        provider_family_mirrors[fam] = {
+        key_label = f"adult:{fam}" if is_ad else fam
+        provider_family_mirrors[key_label] = {
+            "category": "adult" if is_ad else "sfw",
             "primary": {"host": members[0]["host"], "name": members[0]["name"], "url": members[0]["url"]},
             "backups": [{"host": m["host"], "name": m["name"], "url": m["url"], "mirror_index": m["mirror_index"]} for m in members[1:]],
         }
+
+    # Assign priority_tier for SFW records (1=preferred primary, 2=consensus primary, 3=supplementary/shorts/mirror)
+    for rec in merged_records:
+        if rec["is_adult"]:
+            rec["priority_tier"] = 0
+        elif rec["is_shorts"] or rec["is_mirror"]:
+            rec["priority_tier"] = 3
+        elif rec["family"] in preferred_families or rec["include_in_lite"]:
+            rec["priority_tier"] = 1
+        elif rec["consensus_count"] >= MIN_CONSENSUS_FOR_LITE:
+            rec["priority_tier"] = 2
+        else:
+            rec["priority_tier"] = 3
 
     live_sources = sorted(live_by_url.values(), key=lambda x: (x["name"], x["url"]))
 
@@ -564,6 +649,7 @@ def collect_and_merge():
         "dedup_audit": dedup_audit,
         "upstream_status": upstream_status,
         "custom_sources": {
+            "preferred_families": sorted(preferred_families),
             "added": custom_added,
             "exclude_hosts": sorted(exclude_hosts),
         },
@@ -573,17 +659,19 @@ def collect_and_merge():
 
 
 def record_sort_key(rec: dict):
-    """Objective, deterministic ordering: primary sites before mirrors, then higher consensus, then host."""
+    """Deterministic ordering: SFW gradient 🟢 -> 🔵 -> ⚪ primaries -> ⚪ (备用N); Adult primaries -> (备用N)."""
+    if rec.get("is_adult"):
+        return (1 if rec.get("is_mirror") else 0, -rec["consensus_count"], rec["host"])
     return (
         1 if rec.get("is_mirror") else 0,
+        rec.get("priority_tier", 3),
         -rec["consensus_count"],
-        0 if rec.get("include_in_lite") else 1,
         rec["host"],
     )
 
 
 def to_eshow_db(records: list) -> dict:
-    """Clean e-show db.json format without overriding e-show's built-in lib/site-profiles."""
+    """Clean e-show db.json format; marks backup mirrors with search:true so TitleIndex indexes each brand once."""
     sites = []
     seen_keys = set()
     for r in records:
@@ -591,11 +679,14 @@ def to_eshow_db(records: list) -> dict:
         while key in seen_keys:
             key += "_2"
         seen_keys.add(key)
-        sites.append({
+        entry = {
             "key": key,
             "name": format_display_name(r),
             "api": r["url"],
-        })
+        }
+        if r.get("is_mirror"):
+            entry["search"] = True
+        sites.append(entry)
     return {"sites": sites}
 
 
@@ -640,11 +731,17 @@ def main():
         key=record_sort_key,
     )
 
-    # `lite`: primary record per provider family with >= 2 independent upstream repos OR custom include_in_lite
+    # Tiered collections:
+    #   - lite: Tier-1 (🟢 preferred) + Tier-2 (🔵 consensus) primary SFW movies (zero mirrors)
+    #   - primary: ALL unique primary SFW movies + shorts (zero mirrors)
+    #   - full: primary + backup mirror domains (mirrors placed after primaries & labeled 备用N)
     sfw_lite = [
         r for r in sfw_movies
-        if (not r.get("is_mirror")) and (r["consensus_count"] >= MIN_CONSENSUS_FOR_LITE or r.get("include_in_lite"))
+        if (not r.get("is_mirror")) and r.get("priority_tier") in (1, 2)
     ]
+    sfw_primary = [r for r in sfw_movies if not r.get("is_mirror")] + shorts
+    adult_primary = [r for r in adult if not r.get("is_mirror")]
+    primary_plus18 = sfw_primary + adult_primary
     sfw_full = sfw_movies + shorts
     full_plus18 = sfw_full + adult
 
@@ -653,6 +750,8 @@ def main():
 
     # Write e-show outputs
     write_json(os.path.join(DIST_DIR, "eshow-lite.json"), to_eshow_db(for_target(sfw_lite, "eshow")))
+    write_json(os.path.join(DIST_DIR, "eshow-primary.json"), to_eshow_db(for_target(sfw_primary, "eshow")))
+    write_json(os.path.join(DIST_DIR, "eshow-primary-plus18.json"), to_eshow_db(for_target(primary_plus18, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-full.json"), to_eshow_db(for_target(sfw_full, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-full-plus18.json"), to_eshow_db(for_target(full_plus18, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-shorts.json"), to_eshow_db(for_target(shorts, "eshow")))
@@ -660,6 +759,8 @@ def main():
 
     # Write OUONNKI TV outputs (native auto-refresh subscription bare array)
     write_json(os.path.join(DIST_DIR, "ouonnki-lite.json"), to_ouonnki_sub(for_target(sfw_lite, "ouonnki")))
+    write_json(os.path.join(DIST_DIR, "ouonnki-primary.json"), to_ouonnki_sub(for_target(sfw_primary, "ouonnki")))
+    write_json(os.path.join(DIST_DIR, "ouonnki-primary-plus18.json"), to_ouonnki_sub(for_target(primary_plus18, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-full.json"), to_ouonnki_sub(for_target(sfw_full, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-full-plus18.json"), to_ouonnki_sub(for_target(full_plus18, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-shorts.json"), to_ouonnki_sub(for_target(shorts, "ouonnki")))
@@ -672,7 +773,7 @@ def main():
 
     report_path = os.path.join(DIST_DIR, "report.json")
     report_body = {
-        "mode": "pure_merge_family_dedup_and_custom_overrides",
+        "mode": "pure_merge_etld1_family_dedup_priority_tiers",
         "upstreams": meta["upstream_status"],
         "custom_sources": meta["custom_sources"],
         "stats": {
@@ -683,12 +784,16 @@ def main():
             "xml_only_dropped": len(meta["xml_only_dropped"]),
             "skipped_unhealthy_upstream_rows": meta["skipped_unhealthy_rows"],
             "sfw_lite": len(sfw_lite),
+            "sfw_primary": len(sfw_primary),
             "sfw_movies": len(sfw_movies),
             "shorts": len(shorts),
             "sfw_full": len(sfw_full),
+            "adult_primary": len(adult_primary),
             "adult": len(adult),
+            "primary_plus18": len(primary_plus18),
             "full_plus18": len(full_plus18),
             "eshow_full_plus18": len(for_target(full_plus18, "eshow")),
+            "ouonnki_primary": len(for_target(sfw_primary, "ouonnki")),
             "ouonnki_full": len(for_target(sfw_full, "ouonnki")),
             "live_sources": len(live_sources),
         },
@@ -696,6 +801,7 @@ def main():
             {
                 "key": r["key"],
                 "family": r["family"],
+                "priority_tier": r.get("priority_tier"),
                 "name": format_display_name(r),
                 "url": r["url"],
                 "consensus_count": r["consensus_count"],

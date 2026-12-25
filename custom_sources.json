@@ -1,5 +1,18 @@
 {
   "notes": "Personal curated CMS overrides loaded automatically by sync_sources.py (survives daily upstream syncs).",
+  "preferred_families": [
+    "ffzy",
+    "bfzy",
+    "rycj",
+    "dytt",
+    "liangzi",
+    "xigua",
+    "ikun",
+    "wujin",
+    "jisu",
+    "yinghua",
+    "modu_anime"
+  ],
   "add": [
     {
       "name": "西瓜资源",

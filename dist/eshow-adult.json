@@ -58,7 +58,7 @@
     {
       "key": "fhapi9_com",
       "name": "🔞 番号资源站",
-      "api": "http://fhapi9.com/api.php/provide/vod"
+      "api": "https://fhapi9.com/api.php/provide/vod"
     },
     {
       "key": "heiliaozyapi_com",
@@ -116,29 +116,14 @@
       "api": "https://api.vnzyz.com/api.php/provide/vod"
     },
     {
-      "key": "beiyong_slapibf_com",
-      "name": "🔞 森林资源",
-      "api": "https://beiyong.slapibf.com/api.php/provide/vod"
-    },
-    {
       "key": "ckzy_me",
       "name": "🔞 CK-资源",
       "api": "https://ckzy.me/api.php/provide/vod"
     },
     {
-      "key": "ckzy1_com",
-      "name": "🔞 CK资源",
-      "api": "https://www.ckzy1.com/api.php/provide/vod"
-    },
-    {
       "key": "gdlsp_com",
       "name": "🔞 香X儿资源站",
       "api": "https://www.gdlsp.com/api/json.php"
-    },
-    {
-      "key": "hsckzy_xyz",
-      "name": "🔞 黄色仓库",
-      "api": "https://hsckzy.xyz/api.php/provide/vod"
     },
     {
       "key": "json_xingba222_com",
@@ -166,16 +151,6 @@
       "api": "https://www.xiangjiaozyw.com/api.php/provide/vod"
     },
     {
-      "key": "xingba111_com",
-      "name": "🔞 杏吧资源",
-      "api": "https://xingba111.com/api.php/provide/vod"
-    },
-    {
-      "key": "xingba222_com",
-      "name": "🔞 杏吧资源",
-      "api": "https://xingba222.com/api.php/provide/vod"
-    },
-    {
       "key": "xrbsp_com",
       "name": "🔞 X水机资源站",
       "api": "https://www.xrbsp.com/api/json.php"
@@ -189,6 +164,36 @@
       "key": "xxibaozyw_com",
       "name": "🔞 细胞网资源站",
       "api": "https://www.xxibaozyw.com/api.php/provide/vod"
+    },
+    {
+      "key": "beiyong_slapibf_com",
+      "name": "🔞 森林资源 (备用1)",
+      "api": "https://beiyong.slapibf.com/api.php/provide/vod",
+      "search": true
+    },
+    {
+      "key": "ckzy1_com",
+      "name": "🔞 CK资源 (备用1)",
+      "api": "https://www.ckzy1.com/api.php/provide/vod",
+      "search": true
+    },
+    {
+      "key": "hsckzy_xyz",
+      "name": "🔞 黄色仓库 (备用1)",
+      "api": "https://hsckzy.xyz/api.php/provide/vod",
+      "search": true
+    },
+    {
+      "key": "xingba111_com",
+      "name": "🔞 杏吧资源 (备用1)",
+      "api": "https://xingba111.com/api.php/provide/vod",
+      "search": true
+    },
+    {
+      "key": "xingba222_com",
+      "name": "🔞 杏吧资源 (备用2)",
+      "api": "https://xingba222.com/api.php/provide/vod",
+      "search": true
     }
   ]
 }
