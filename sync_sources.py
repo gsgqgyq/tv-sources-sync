@@ -203,7 +203,7 @@ def url_dedup_key(url: str) -> str:
 
 def clean_name(name: str) -> str:
     s = (name or "").strip()
-    s = re.sub(r"^[🎬📺🔥⚡🔞📱🎌✨🔅🎞️🍿🌟💎\ufe0f\s\-•·]+", "", s).strip()
+    s = re.sub(r"^[🎬📺🔥⚡🔞📱🎌✨🔅🎞️🍿🌟💎🟢🔵⚪⭐\ufe0f\s\-•·]+", "", s).strip()
     s = re.sub(r"(采集接口|采集网|\(主站\)|\(镜像\)|（主站）|（镜像）)", "", s).strip()
     s = re.sub(r"[\-]+$", "", s).strip()
     if s in NAME_NORMALIZATION_MAP:
@@ -320,14 +320,10 @@ def format_display_name(rec: dict) -> str:
     base = clean_name(rec.get("name", ""))
     if rec.get("is_adult"):
         label = f"🔞 {base}"
+    elif rec.get("priority_tier") == 1:
+        label = f"⭐ {base}"
     else:
-        tier = rec.get("priority_tier", 3)
-        if tier == 1:
-            label = f"🟢 {base}"
-        elif tier == 2:
-            label = f"🔵 {base}"
-        else:
-            label = f"⚪ {base}"
+        label = base
     if rec.get("is_mirror"):
         label = f"{label} (备用{rec.get('mirror_index', 1)})"
     return label
