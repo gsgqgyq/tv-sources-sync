@@ -1,8 +1,32 @@
 [
   {
-    "id": "jipinvip1_com",
-    "name": "新极品资源站",
-    "url": "https://jipinvip1.com/api.php/provide/vod",
+    "id": "cj_rycjapi_com",
+    "name": "⭐ 如意资源",
+    "url": "https://cj.rycjapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "api_ffzyapi_com",
+    "name": "⭐ 非凡资源",
+    "url": "https://api.ffzyapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "bfzyapi_com",
+    "name": "⭐ 暴风资源",
+    "url": "https://bfzyapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "caiji_dyttzyapi_com",
+    "name": "⭐ 电影天堂",
+    "url": "https://caiji.dyttzyapi.com/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "caiji_xgzyapi_com",
+    "name": "⭐ 西瓜资源",
+    "url": "https://caiji.xgzyapi.com/api.php/provide/vod",
     "isEnabled": true
   }
 ]

@@ -1,18 +1,21 @@
 {
-  "notes": "Personal curated CMS overrides loaded automatically by sync_sources.py (survives daily upstream syncs).",
+  "notes": "Personal curated SFW CMS overrides loaded automatically by sync_sources.py (survives daily upstream syncs). Zero 18+ outputs.",
   "preferred_families": [
     "ffzy",
     "bfzy",
     "rycj",
     "dytt",
-    "liangzi",
     "xigua",
-    "ikun",
-    "wujin",
     "jisu",
-    "yinghua",
-    "modu_anime"
+    "uku",
+    "liangzi",
+    "wsyzy"
   ],
+  "preferred_primary_hosts": {
+    "ffzy": "api.ffzyapi.com",
+    "yinghua": "yhzy.cc",
+    "subo": "subocj.com"
+  },
   "add": [
     {
       "name": "西瓜资源",
@@ -21,7 +24,7 @@
       "is_shorts": false,
       "include_in_lite": true,
       "targets": ["eshow", "ouonnki"],
-      "note": "支持wd搜索、3000k HLS无插播切片、ACAO:*，三大上游未收录"
+      "note": "支持wd搜索、1080p HLS无插播切片、ACAO:*，三大上游未收录"
     },
     {
       "name": "无双资源",
@@ -30,8 +33,35 @@
       "is_shorts": false,
       "include_in_lite": false,
       "targets": ["eshow"],
-      "note": "接口返回暂不支持搜索，仅进e-show供TitleIndex分页索引；如需进OuonnkiTV可将ouonnki加入targets"
+      "note": "e-show profiles=noburn 1080p；接口暂不支持wd搜索，仅进e-show供TitleIndex分页索引"
     }
   ],
-  "exclude_hosts": []
+  "exclude_hosts": [
+    "bhziyuan.com",
+    "fqzy.me",
+    "jipinvip1.com",
+    "lovedan.net",
+    "dbzy.tv",
+    "caiji.dbzy5.com",
+    "lehootv.com",
+    "p2100.net",
+    "zpsps.com",
+    "api.maoyanapi.top",
+    "taopianapi.com",
+    "154.219.117.232:9981",
+    "m3u8.apiyhzy.com",
+    "api.niuniuzy.me",
+    "cj.yayazy.net",
+    "tyyszyapi.com",
+    "tyyszy.com",
+    "sdzyapi.com",
+    "xsd.sdzyapi.com",
+    "api.okzyw.net",
+    "caiji.kuaichezy.org",
+    "suoniapi.com",
+    "suonizy.net",
+    "caiji.maotaizy.cc",
+    "mtzy5.com"
+  ],
+  "ouonnki_exclude_hosts": []
 }
