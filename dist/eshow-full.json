@@ -266,11 +266,6 @@
       "api": "https://huyazy.net/api.php/provide/vod"
     },
     {
-      "key": "lehootv_com",
-      "name": "🎬 乐活影视",
-      "api": "https://lehootv.com/api.php/provide/vod"
-    },
-    {
       "key": "mtzy5_com",
       "name": "🎬 茅台资源站",
       "api": "https://mtzy5.com/api.php/provide/vod"

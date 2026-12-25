@@ -318,12 +318,6 @@
     "isEnabled": true
   },
   {
-    "id": "lehootv_com",
-    "name": "🎬 乐活影视",
-    "url": "https://lehootv.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "mtzy5_com",
     "name": "🎬 茅台资源站",
     "url": "https://mtzy5.com/api.php/provide/vod",

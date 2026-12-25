@@ -1,14 +1,14 @@
 {
-  "updated_at_utc": "2026-12-23T15:53:54Z",
+  "updated_at_utc": "2026-12-25T00:34:49Z",
   "mode": "pure_merge_and_host_dedup",
   "upstreams": {
     "smallmain_full": {
       "ok": true,
-      "count": 63
+      "count": 62
     },
     "smallmain_full18": {
       "ok": true,
-      "count": 89
+      "count": 88
     },
     "rss1126": {
       "ok": true,
@@ -21,17 +21,17 @@
     }
   },
   "stats": {
-    "raw_vod_rows": 253,
-    "unique_url_endpoints": 122,
+    "raw_vod_rows": 251,
+    "unique_url_endpoints": 121,
     "merged_same_host_variants": 16,
     "xml_only_dropped": 1,
     "skipped_unhealthy_upstream_rows": 0,
     "sfw_lite": 35,
-    "sfw_movies": 66,
+    "sfw_movies": 65,
     "shorts": 1,
-    "sfw_full": 67,
+    "sfw_full": 66,
     "adult": 38,
-    "full_plus18": 105,
+    "full_plus18": 104,
     "live_sources": 8
   },
   "lite_consensus_sources": [
