@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-26T01:00:22Z",
+  "updated_at_utc": "2026-12-26T02:09:58Z",
   "mode": "sfw_adult_split_curated_shorts_priority_tiers",
   "upstreams": {
     "smallmain_full": {
@@ -98,7 +98,7 @@
     "sfw_lite": 22,
     "sfw_primary": 27,
     "sfw_movies": 46,
-    "curated_shorts": 5,
+    "curated_shorts": 4,
     "sfw_full": 46,
     "adult_primary": 36,
     "adult": 41,

@@ -79,7 +79,7 @@ DEFAULT_PREFERRED_FAMILIES = [
     "wsyzy",
 ]
 
-SHORTS_CURATED_FAMILIES = ("rycj", "ffzy", "bfzy", "dytt", "xigua")
+SHORTS_CURATED_FAMILIES = ("rycj", "ffzy", "xigua", "dytt")
 
 KNOWN_HTTPS_HOSTS = {
     "caiji.dyttzyapi.com",

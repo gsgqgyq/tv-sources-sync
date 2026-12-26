@@ -12,21 +12,15 @@
     "isEnabled": true
   },
   {
-    "id": "bfzyapi_com",
-    "name": "⭐ 暴风资源",
-    "url": "https://bfzyapi.com/api.php/provide/vod",
+    "id": "caiji_xgzyapi_com",
+    "name": "⭐ 西瓜资源",
+    "url": "https://caiji.xgzyapi.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
     "id": "caiji_dyttzyapi_com",
     "name": "⭐ 电影天堂",
     "url": "https://caiji.dyttzyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "caiji_xgzyapi_com",
-    "name": "⭐ 西瓜资源",
-    "url": "https://caiji.xgzyapi.com/api.php/provide/vod",
     "isEnabled": true
   }
 ]

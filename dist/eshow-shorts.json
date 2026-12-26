@@ -11,19 +11,14 @@
       "api": "https://api.ffzyapi.com/api.php/provide/vod"
     },
     {
-      "key": "bfzyapi_com",
-      "name": "⭐ 暴风资源",
-      "api": "https://bfzyapi.com/api.php/provide/vod"
+      "key": "caiji_xgzyapi_com",
+      "name": "⭐ 西瓜资源",
+      "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
     },
     {
       "key": "caiji_dyttzyapi_com",
       "name": "⭐ 电影天堂",
       "api": "https://caiji.dyttzyapi.com/api.php/provide/vod"
-    },
-    {
-      "key": "caiji_xgzyapi_com",
-      "name": "⭐ 西瓜资源",
-      "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
     }
   ]
 }

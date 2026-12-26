@@ -3,7 +3,7 @@
 纯粹的上游影视点播源与直播源**聚合、去重、分类与格式转换**同步仓库。
 
 - **SFW 与 18+ 严格分流**：普通清单（`*-lite.json`、`*-primary.json`、`*-full.json`、`*-shorts.json`）**100% 纯净无 18+**；同时保留独立的 `*-adult.json` 与 `*-plus18.json` 分流文件供按需使用。默认两个 TV 站（`OuonnkiTV`、`e-show`）均仅订阅 SFW 的 `primary` 清单，不订阅 18+。
-- **短剧择优（Curated Shorts）**：淘汰伪装成人站与低质水印站，`eshow-shorts.json` / `ouonnki-shorts.json` 固定优选 5 大无烧录水印（`noburn` / `1080p`）短剧主库（如意、非凡、暴风、电影天堂、西瓜）。
+- **短剧择优（Curated Shorts）**：淘汰伪装成人站、低质水印站与单文件「全集」源（如 `bfzy` 全是单文件整片），`eshow-shorts.json` / `ouonnki-shorts.json` 固定优选 4 大真分集、无烧录水印（`noburn` / `1080p`）短剧主库（如意、非凡、西瓜、电影天堂）。
 - **不做第三方采集站探活**：各上游仓库本身已做每日 / 每 6 小时测活；GitHub Raw 偶发 503 时自动回退 jsDelivr CDN 并退避重试。
 - **保留不同域名的镜像源，主备分层清晰**：仅合并同一主机下的冗余写法（`http`/`https`、`www.`、尾斜杠、`/from/xxx`、`/at/json`、旧版 XML 路径）；同品牌多镜像家族在 `lite`/`primary` 中仅保留 1 个主站，在 `full` 中主站置前、备用域排后并标注 `(备用N)`。
 - **个人精选覆写持久化（`custom_sources.json`）**：支持 `preferred_families`、`preferred_primary_hosts`、`add`、`exclude_hosts` 与 `ouonnki_exclude_hosts`，每日自动同步时自动合并保留，不会丢失。
@@ -34,7 +34,7 @@
 | `dist/ouonnki-lite.json` | 精选主力版（`⭐` 首选 + 多上游共识主站，零重复镜像、零 18+） | 追求极速精简 |
 | `dist/ouonnki-primary.json` | **全品牌唯一主站版**（纯 SFW，剔除死链与不支持搜索克隆站） | **当前默认订阅**，搜全且快 |
 | `dist/ouonnki-full.json` | 全量合并去重版（纯 SFW，含 `(备用N)` 镜像域，主站置前） | 备用镜像兜底 |
-| `dist/ouonnki-shorts.json` | 精选无水印短剧主站分包（5 站） | 单独开关短剧 |
+| `dist/ouonnki-shorts.json` | 精选无水印真分集短剧主站分包（4 站） | 单独开关短剧 |
 | `dist/ouonnki-adult.json` | 独立 18+ 分包（含 eTLD+1 归族与 `(备用N)` 标注） | 按需单独订阅（默认不订阅） |
 | `dist/ouonnki-primary-plus18.json` | 主站合集（含 18+ 主站） | 按需单独订阅 |
 | `dist/ouonnki-full-plus18.json` | 全量合集（含 18+ 及备用镜像） | 按需单独订阅 |
@@ -48,7 +48,7 @@
 | `dist/eshow-lite.json` | 精选主力版（`⭐` 首选 + 多上游共识主站，纯 SFW） |
 | `dist/eshow-primary.json` | **全品牌唯一主站版**（纯 SFW，含 `无双资源` 供 TitleIndex 分页索引，**当前默认订阅**） |
 | `dist/eshow-full.json` | 全量合并去重版（纯 SFW，保留备用镜像域） |
-| `dist/eshow-shorts.json` | 精选无水印短剧主站配置（5 站，可直接用作 `SHORTS_SITES_FILE`） |
+| `dist/eshow-shorts.json` | 精选无水印真分集短剧主站配置（4 站，可直接用作 `SHORTS_SITES_FILE`） |
 | `dist/eshow-adult.json` | 独立 18+ 分包（默认不订阅） |
 | `dist/eshow-primary-plus18.json` | 主站合集（含 18+ 主站，默认不订阅） |
 | `dist/eshow-full-plus18.json` | 全量合集（含 18+ 及备用镜像，默认不订阅） |
