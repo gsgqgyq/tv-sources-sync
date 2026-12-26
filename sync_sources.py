@@ -13,8 +13,8 @@ Design principles:
   - 100% deterministic ordering based on independent upstream consensus.
 
 Outputs:
-  1. EdNovas/e-show  ({"sites": [{"key","name","api"}]}) — 100% SFW, zero 18+
-  2. OuonnkiTV       ([{"id","name","url","isEnabled":true}]) — 100% SFW, zero 18+
+  1. EdNovas/e-show  ({"sites": [{"key","name","api"}]}) — SFW zero 18+ & isolated *-adult.json / *-plus18.json
+  2. OuonnkiTV       ([{"id","name","url","isEnabled":true}]) — SFW zero 18+ & isolated *-adult.json / *-plus18.json
   3. Curated Shorts  (dist/eshow-shorts.json, dist/ouonnki-shorts.json)
   4. Live M3U list   (dist/live-sources.json)
   5. Merge report    (dist/report.json)
@@ -120,7 +120,7 @@ PROVIDER_FAMILY_RULES = [
     ("yinghua", ("apiyhzy", "yhzy")),
     ("modu", ("moduapi", "mdzyapi", "moduzy")),
     ("yzzy_1080", ("1080zyku", "yzzy-api")),
-    # 18+ cross-domain families (used solely for negative blocklist audit)
+    # 18+ cross-domain families (isolated into *-adult.json / *-plus18.json)
     ("xingba", ("xingba111", "xingba222")),
     ("ckzy", ("ckzy.me", "ckzy1.com")),
     ("hsck", ("hsckzy888", "hsckzy.xyz")),
@@ -761,15 +761,17 @@ def write_json(path: str, data):
 
 
 def main():
-    print("Fetching upstream source repositories (pure SFW merge, zero 18+, curated shorts)...")
+    print("Fetching upstream source repositories (SFW/18+ split, curated shorts, host-level dedup)...")
     records, live_sources, meta = collect_and_merge()
 
-    # Strictly SFW: adult records are tracked only as a negative blocklist and NEVER emitted.
     sfw_movies = sorted(
         [r for r in records if not r["is_adult"] and not r["is_shorts"]],
         key=record_sort_key,
     )
-    adult_blocked = [r for r in records if r["is_adult"]]
+    adult = sorted(
+        [r for r in records if r["is_adult"]],
+        key=record_sort_key,
+    )
 
     # Curated shorts: pick clean/noburn primary sources in deterministic priority order.
     shorts_by_family = {
@@ -777,40 +779,41 @@ def main():
     }
     curated_shorts = [shorts_by_family[fam] for fam in SHORTS_CURATED_FAMILIES if fam in shorts_by_family]
 
-    # Tiered collections (100% SFW, zero 18+):
-    #   - lite: Tier-1 (⭐ preferred) + Tier-2 (consensus) primary SFW movies (zero mirrors)
-    #   - primary: ALL unique primary SFW movies (zero mirrors)
-    #   - full: primary + backup mirror domains (mirrors placed after primaries & labeled 备用N)
+    # Tiered collections:
+    #   - lite: Tier-1 (⭐ preferred) + Tier-2 (consensus) primary SFW movies (zero mirrors, zero 18+)
+    #   - primary: ALL unique primary SFW movies (zero mirrors, zero 18+)
+    #   - full: primary + backup mirror domains (mirrors placed after primaries & labeled 备用N, zero 18+)
+    #   - adult / plus18: strictly isolated optional 18+ split outputs
     sfw_lite = [
         r for r in sfw_movies
         if (not r.get("is_mirror")) and r.get("priority_tier") in (1, 2)
     ]
     sfw_primary = [r for r in sfw_movies if not r.get("is_mirror")]
+    adult_primary = [r for r in adult if not r.get("is_mirror")]
+    primary_plus18 = sfw_primary + adult_primary
     sfw_full = list(sfw_movies)
+    full_plus18 = sfw_full + adult
 
     def for_target(recs: list, target: str) -> list:
         return [r for r in recs if target in r.get("targets", ["eshow", "ouonnki"])]
 
-    # Remove deprecated 18+ / plus18 output files if present
-    for legacy in (
-        "eshow-adult.json", "eshow-primary-plus18.json", "eshow-full-plus18.json",
-        "ouonnki-adult.json", "ouonnki-primary-plus18.json", "ouonnki-full-plus18.json",
-    ):
-        lp = os.path.join(DIST_DIR, legacy)
-        if os.path.exists(lp):
-            os.remove(lp)
-
-    # Write e-show outputs (100% SFW)
+    # Write e-show outputs (SFW + isolated 18+ split)
     write_json(os.path.join(DIST_DIR, "eshow-lite.json"), to_eshow_db(for_target(sfw_lite, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-primary.json"), to_eshow_db(for_target(sfw_primary, "eshow")))
+    write_json(os.path.join(DIST_DIR, "eshow-primary-plus18.json"), to_eshow_db(for_target(primary_plus18, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-full.json"), to_eshow_db(for_target(sfw_full, "eshow")))
+    write_json(os.path.join(DIST_DIR, "eshow-full-plus18.json"), to_eshow_db(for_target(full_plus18, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-shorts.json"), to_eshow_db(for_target(curated_shorts, "eshow")))
+    write_json(os.path.join(DIST_DIR, "eshow-adult.json"), to_eshow_db(for_target(adult, "eshow")))
 
-    # Write OUONNKI TV outputs (100% SFW native auto-refresh subscription bare array)
+    # Write OUONNKI TV outputs (SFW + isolated 18+ split, native auto-refresh bare array)
     write_json(os.path.join(DIST_DIR, "ouonnki-lite.json"), to_ouonnki_sub(for_target(sfw_lite, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-primary.json"), to_ouonnki_sub(for_target(sfw_primary, "ouonnki")))
+    write_json(os.path.join(DIST_DIR, "ouonnki-primary-plus18.json"), to_ouonnki_sub(for_target(primary_plus18, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-full.json"), to_ouonnki_sub(for_target(sfw_full, "ouonnki")))
+    write_json(os.path.join(DIST_DIR, "ouonnki-full-plus18.json"), to_ouonnki_sub(for_target(full_plus18, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-shorts.json"), to_ouonnki_sub(for_target(curated_shorts, "ouonnki")))
+    write_json(os.path.join(DIST_DIR, "ouonnki-adult.json"), to_ouonnki_sub(for_target(adult, "ouonnki")))
 
     # Write Live M3U list
     write_json(os.path.join(DIST_DIR, "live-sources.json"), live_sources)
@@ -819,7 +822,7 @@ def main():
 
     report_path = os.path.join(DIST_DIR, "report.json")
     report_body = {
-        "mode": "pure_sfw_merge_curated_shorts_priority_tiers",
+        "mode": "sfw_adult_split_curated_shorts_priority_tiers",
         "upstreams": meta["upstream_status"],
         "custom_sources": meta["custom_sources"],
         "stats": {
@@ -829,14 +832,18 @@ def main():
             "provider_families_with_mirrors": len(meta["provider_family_mirrors"]),
             "xml_only_dropped": len(meta["xml_only_dropped"]),
             "skipped_unhealthy_upstream_rows": meta["skipped_unhealthy_rows"],
-            "adult_blocked_never_emitted": len(adult_blocked),
             "sfw_lite": len(sfw_lite),
             "sfw_primary": len(sfw_primary),
             "sfw_movies": len(sfw_movies),
             "curated_shorts": len(curated_shorts),
             "sfw_full": len(sfw_full),
+            "adult_primary": len(adult_primary),
+            "adult": len(adult),
+            "primary_plus18": len(primary_plus18),
+            "full_plus18": len(full_plus18),
             "eshow_primary": len(for_target(sfw_primary, "eshow")),
             "eshow_full": len(for_target(sfw_full, "eshow")),
+            "eshow_full_plus18": len(for_target(full_plus18, "eshow")),
             "ouonnki_primary": len(for_target(sfw_primary, "ouonnki")),
             "ouonnki_full": len(for_target(sfw_full, "ouonnki")),
             "live_sources": len(live_sources),

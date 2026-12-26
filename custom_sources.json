@@ -1,5 +1,5 @@
 {
-  "notes": "Personal curated SFW CMS overrides loaded automatically by sync_sources.py (survives daily upstream syncs). Zero 18+ outputs.",
+  "notes": "Personal curated CMS overrides loaded automatically by sync_sources.py (survives daily upstream syncs). Adult hosts remain strictly isolated in *-adult.json / *-plus18.json; SFW outputs stay zero 18+.",
   "preferred_families": [
     "ffzy",
     "bfzy",
@@ -37,9 +37,6 @@
     }
   ],
   "exclude_hosts": [
-    "bhziyuan.com",
-    "fqzy.me",
-    "jipinvip1.com",
     "lovedan.net",
     "dbzy.tv",
     "caiji.dbzy5.com",
