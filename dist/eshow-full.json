@@ -46,11 +46,6 @@
       "api": "https://caiji.xgzyapi.com/api.php/provide/vod"
     },
     {
-      "key": "360zy_com",
-      "name": "360资源",
-      "api": "https://360zy.com/api.php/provide/vod"
-    },
-    {
       "key": "api_apibdzy_com",
       "name": "百度云资源",
       "api": "https://api.apibdzy.com/api.php/provide/vod"
@@ -71,11 +66,6 @@
       "api": "https://www.hongniuzy2.com/api.php/provide/vod"
     },
     {
-      "key": "iqiyizyapi_com",
-      "name": "爱奇艺",
-      "api": "https://iqiyizyapi.com/api.php/provide/vod"
-    },
-    {
       "key": "jyzyapi_com",
       "name": "金鹰点播",
       "api": "https://jyzyapi.com/api.php/provide/vod"
@@ -89,6 +79,11 @@
       "key": "zuidazy_me",
       "name": "最大点播",
       "api": "https://zuidazy.me/api.php/provide/vod"
+    },
+    {
+      "key": "360zyzz_com",
+      "name": "360资源",
+      "api": "https://360zyzz.com/api.php/provide/vod"
     },
     {
       "key": "hhzyapi_com",
@@ -139,12 +134,6 @@
       "key": "ffzy5_tv",
       "name": "非凡资源 (备用1)",
       "api": "https://ffzy5.tv/api.php/provide/vod",
-      "search": true
-    },
-    {
-      "key": "360zyzz_com",
-      "name": "360资源 (备用1)",
-      "api": "https://360zyzz.com/api.php/provide/vod",
       "search": true
     },
     {

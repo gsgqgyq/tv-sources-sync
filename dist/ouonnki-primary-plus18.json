@@ -48,12 +48,6 @@
     "isEnabled": true
   },
   {
-    "id": "360zy_com",
-    "name": "360资源",
-    "url": "https://360zy.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "api_apibdzy_com",
     "name": "百度云资源",
     "url": "https://api.apibdzy.com/api.php/provide/vod",
@@ -78,12 +72,6 @@
     "isEnabled": true
   },
   {
-    "id": "iqiyizyapi_com",
-    "name": "爱奇艺",
-    "url": "https://iqiyizyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "jyzyapi_com",
     "name": "金鹰点播",
     "url": "https://jyzyapi.com/api.php/provide/vod",
@@ -99,6 +87,12 @@
     "id": "zuidazy_me",
     "name": "最大点播",
     "url": "https://zuidazy.me/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "360zyzz_com",
+    "name": "360资源",
+    "url": "https://360zyzz.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -168,12 +162,6 @@
     "isEnabled": true
   },
   {
-    "id": "aosikazy_com",
-    "name": "🔞 奥斯卡资源站",
-    "url": "https://aosikazy.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "api_ddapi_cc",
     "name": "🔞 滴滴资源站",
     "url": "https://api.ddapi.cc/api.php/provide/vod",
@@ -207,12 +195,6 @@
     "id": "apilsbzy1_com",
     "name": "🔞 老色X资源站",
     "url": "https://apilsbzy1.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "apiyutu_com",
-    "name": "🔞 玉兔资源站",
-    "url": "https://apiyutu.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -258,12 +240,6 @@
     "isEnabled": true
   },
   {
-    "id": "naixxzy_com",
-    "name": "🔞 奶香香资源站",
-    "url": "https://naixxzy.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "shayuapi_com",
     "name": "🔞 鲨鱼资源站",
     "url": "https://shayuapi.com/api.php/provide/vod",
@@ -279,12 +255,6 @@
     "id": "thzy1_me",
     "name": "🔞 桃花资源站",
     "url": "https://thzy1.me/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "api_souavzyw_net",
-    "name": "🔞 搜av资源站",
-    "url": "https://api.souavzyw.net/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -348,27 +318,9 @@
     "isEnabled": true
   },
   {
-    "id": "xiangjiaozyw_com",
-    "name": "🔞 香蕉资源站",
-    "url": "https://www.xiangjiaozyw.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "xrbsp_com",
     "name": "🔞 X水机资源站",
     "url": "https://www.xrbsp.com/api/json.php",
-    "isEnabled": true
-  },
-  {
-    "id": "xxavs_com",
-    "name": "🔞 湿乐园资源站",
-    "url": "https://xxavs.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "xxibaozyw_com",
-    "name": "🔞 细胞网资源站",
-    "url": "https://www.xxibaozyw.com/api.php/provide/vod",
     "isEnabled": true
   }
 ]

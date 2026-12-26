@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-26T02:09:58Z",
+  "updated_at_utc": "2026-12-26T03:09:30Z",
   "mode": "sfw_adult_split_curated_shorts_priority_tiers",
   "upstreams": {
     "smallmain_full": {
@@ -64,18 +64,23 @@
     ],
     "exclude_hosts": [
       "154.219.117.232:9981",
+      "360zy.com",
+      "aosikazy.com",
       "api.maoyanapi.top",
       "api.niuniuzy.me",
       "api.okzyw.net",
+      "api.souavzyw.net",
       "caiji.dbzy5.com",
       "caiji.kuaichezy.org",
       "caiji.maotaizy.cc",
       "cj.yayazy.net",
       "dbzy.tv",
+      "iqiyizyapi.com",
       "lehootv.com",
       "lovedan.net",
       "m3u8.apiyhzy.com",
       "mtzy5.com",
+      "naixxzy.com",
       "p2100.net",
       "sdzyapi.com",
       "suoniapi.com",
@@ -83,7 +88,10 @@
       "taopianapi.com",
       "tyyszy.com",
       "tyyszyapi.com",
+      "xiangjiaozyw.com",
       "xsd.sdzyapi.com",
+      "xxavs.com",
+      "xxibaozyw.com",
       "zpsps.com"
     ],
     "ouonnki_exclude_hosts": []
@@ -91,24 +99,24 @@
   "stats": {
     "raw_vod_rows": 255,
     "unique_url_endpoints": 124,
-    "merged_same_host_variants": 15,
+    "merged_same_host_variants": 14,
     "provider_families_with_mirrors": 18,
     "xml_only_dropped": 1,
     "skipped_unhealthy_upstream_rows": 0,
-    "sfw_lite": 22,
-    "sfw_primary": 27,
-    "sfw_movies": 46,
+    "sfw_lite": 21,
+    "sfw_primary": 26,
+    "sfw_movies": 44,
     "curated_shorts": 4,
-    "sfw_full": 46,
-    "adult_primary": 36,
-    "adult": 41,
-    "primary_plus18": 63,
-    "full_plus18": 87,
-    "eshow_primary": 27,
-    "eshow_full": 46,
-    "eshow_full_plus18": 87,
-    "ouonnki_primary": 26,
-    "ouonnki_full": 45,
+    "sfw_full": 44,
+    "adult_primary": 29,
+    "adult": 35,
+    "primary_plus18": 55,
+    "full_plus18": 79,
+    "eshow_primary": 26,
+    "eshow_full": 44,
+    "eshow_full_plus18": 79,
+    "ouonnki_primary": 25,
+    "ouonnki_full": 43,
     "live_sources": 8
   },
   "lite_consensus_sources": [
@@ -261,24 +269,6 @@
       ]
     },
     {
-      "key": "360zy_com",
-      "family": "360zy",
-      "priority_tier": 2,
-      "name": "360资源",
-      "url": "https://360zy.com/api.php/provide/vod",
-      "consensus_count": 3,
-      "include_in_lite": false,
-      "targets": [
-        "eshow",
-        "ouonnki"
-      ],
-      "repos": [
-        "rss1126",
-        "smallmain",
-        "ziyuanzhan"
-      ]
-    },
-    {
       "key": "api_apibdzy_com",
       "family": "apibdzy.com",
       "priority_tier": 2,
@@ -351,24 +341,6 @@
       ]
     },
     {
-      "key": "iqiyizyapi_com",
-      "family": "iqiyizyapi.com",
-      "priority_tier": 2,
-      "name": "爱奇艺",
-      "url": "https://iqiyizyapi.com/api.php/provide/vod",
-      "consensus_count": 3,
-      "include_in_lite": false,
-      "targets": [
-        "eshow",
-        "ouonnki"
-      ],
-      "repos": [
-        "rss1126",
-        "smallmain",
-        "ziyuanzhan"
-      ]
-    },
-    {
       "key": "jyzyapi_com",
       "family": "jinying",
       "priority_tier": 2,
@@ -420,6 +392,23 @@
         "rss1126",
         "smallmain",
         "ziyuanzhan"
+      ]
+    },
+    {
+      "key": "360zyzz_com",
+      "family": "360zy",
+      "priority_tier": 2,
+      "name": "360资源",
+      "url": "https://360zyzz.com/api.php/provide/vod",
+      "consensus_count": 2,
+      "include_in_lite": false,
+      "targets": [
+        "eshow",
+        "ouonnki"
+      ],
+      "repos": [
+        "rss1126",
+        "smallmain"
       ]
     },
     {
@@ -492,22 +481,6 @@
     }
   ],
   "provider_family_mirrors": {
-    "360zy": {
-      "category": "sfw",
-      "primary": {
-        "host": "360zy.com",
-        "name": "360资源",
-        "url": "https://360zy.com/api.php/provide/vod"
-      },
-      "backups": [
-        {
-          "host": "360zyzz.com",
-          "name": "360资源",
-          "url": "https://360zyzz.com/api.php/provide/vod",
-          "mirror_index": 1
-        }
-      ]
-    },
     "ffzy": {
       "category": "sfw",
       "primary": {
@@ -815,6 +788,22 @@
           "mirror_index": 2
         }
       ]
+    },
+    "adult:yutu_lsb": {
+      "category": "adult",
+      "primary": {
+        "host": "apilsbzy1.com",
+        "name": "老色X资源站",
+        "url": "https://apilsbzy1.com/api.php/provide/vod"
+      },
+      "backups": [
+        {
+          "host": "apiyutu.com",
+          "name": "玉兔资源站",
+          "url": "https://apiyutu.com/api.php/provide/vod",
+          "mirror_index": 1
+        }
+      ]
     }
   },
   "same_host_dedup_merges": [
@@ -898,15 +887,6 @@
       "category": "sfw",
       "merged_away": [
         "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8"
-      ]
-    },
-    {
-      "host": "iqiyizyapi.com",
-      "kept": "https://iqiyizyapi.com/api.php/provide/vod",
-      "name": "爱奇艺",
-      "category": "sfw",
-      "merged_away": [
-        "https://www.iqiyizyapi.com/api.php/provide/vod"
       ]
     },
     {

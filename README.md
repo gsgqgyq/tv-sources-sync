@@ -35,7 +35,8 @@
 | `dist/ouonnki-primary.json` | **全品牌唯一主站版**（纯 SFW，剔除死链与不支持搜索克隆站） | **当前默认订阅**，搜全且快 |
 | `dist/ouonnki-full.json` | 全量合并去重版（纯 SFW，含 `(备用N)` 镜像域，主站置前） | 备用镜像兜底 |
 | `dist/ouonnki-shorts.json` | 精选无水印真分集短剧主站分包（4 站） | 单独开关短剧 |
-| `dist/ouonnki-adult.json` | 独立 18+ 分包（含 eTLD+1 归族与 `(备用N)` 标注） | 按需单独订阅（默认不订阅） |
+| `dist/ouonnki-adult-primary.json` | 精选 18+ 主站分包（零 `(备用N)` 重复镜像、零死站/克隆） | **OuonnkiTV 推荐 18+ 订阅** |
+| `dist/ouonnki-adult.json` | 完整 18+ 分包（含 `(备用N)` 镜像域） | 需要备用镜像兜底时 |
 | `dist/ouonnki-primary-plus18.json` | 主站合集（含 18+ 主站） | 按需单独订阅 |
 | `dist/ouonnki-full-plus18.json` | 全量合集（含 18+ 及备用镜像） | 按需单独订阅 |
 
@@ -49,7 +50,8 @@
 | `dist/eshow-primary.json` | **全品牌唯一主站版**（纯 SFW，含 `无双资源` 供 TitleIndex 分页索引，**当前默认订阅**） |
 | `dist/eshow-full.json` | 全量合并去重版（纯 SFW，保留备用镜像域） |
 | `dist/eshow-shorts.json` | 精选无水印真分集短剧主站配置（4 站，可直接用作 `SHORTS_SITES_FILE`） |
-| `dist/eshow-adult.json` | 独立 18+ 分包（默认不订阅） |
+| `dist/eshow-adult-primary.json` | 精选 18+ 主站分包（默认不订阅） |
+| `dist/eshow-adult.json` | 完整 18+ 分包（含备用镜像，默认不订阅） |
 | `dist/eshow-primary-plus18.json` | 主站合集（含 18+ 主站，默认不订阅） |
 | `dist/eshow-full-plus18.json` | 全量合集（含 18+ 及备用镜像，默认不订阅） |
 

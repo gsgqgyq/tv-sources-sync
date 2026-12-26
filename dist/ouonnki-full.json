@@ -48,12 +48,6 @@
     "isEnabled": true
   },
   {
-    "id": "360zy_com",
-    "name": "360资源",
-    "url": "https://360zy.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "api_apibdzy_com",
     "name": "百度云资源",
     "url": "https://api.apibdzy.com/api.php/provide/vod",
@@ -78,12 +72,6 @@
     "isEnabled": true
   },
   {
-    "id": "iqiyizyapi_com",
-    "name": "爱奇艺",
-    "url": "https://iqiyizyapi.com/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
     "id": "jyzyapi_com",
     "name": "金鹰点播",
     "url": "https://jyzyapi.com/api.php/provide/vod",
@@ -99,6 +87,12 @@
     "id": "zuidazy_me",
     "name": "最大点播",
     "url": "https://zuidazy.me/api.php/provide/vod",
+    "isEnabled": true
+  },
+  {
+    "id": "360zyzz_com",
+    "name": "360资源",
+    "url": "https://360zyzz.com/api.php/provide/vod",
     "isEnabled": true
   },
   {
@@ -159,12 +153,6 @@
     "id": "ffzy5_tv",
     "name": "非凡资源 (备用1)",
     "url": "https://ffzy5.tv/api.php/provide/vod",
-    "isEnabled": true
-  },
-  {
-    "id": "360zyzz_com",
-    "name": "360资源 (备用1)",
-    "url": "https://360zyzz.com/api.php/provide/vod",
     "isEnabled": true
   },
   {

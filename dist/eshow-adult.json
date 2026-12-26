@@ -11,11 +11,6 @@
       "api": "https://91md.me/api.php/provide/vod"
     },
     {
-      "key": "aosikazy_com",
-      "name": "🔞 奥斯卡资源站",
-      "api": "https://aosikazy.com/api.php/provide/vod"
-    },
-    {
       "key": "api_ddapi_cc",
       "name": "🔞 滴滴资源站",
       "api": "https://api.ddapi.cc/api.php/provide/vod"
@@ -44,11 +39,6 @@
       "key": "apilsbzy1_com",
       "name": "🔞 老色X资源站",
       "api": "https://apilsbzy1.com/api.php/provide/vod"
-    },
-    {
-      "key": "apiyutu_com",
-      "name": "🔞 玉兔资源站",
-      "api": "https://apiyutu.com/api.php/provide/vod"
     },
     {
       "key": "dadiapi_com",
@@ -86,11 +76,6 @@
       "api": "https://lbapi9.com/api.php/provide/vod"
     },
     {
-      "key": "naixxzy_com",
-      "name": "🔞 奶香香资源站",
-      "api": "https://naixxzy.com/api.php/provide/vod"
-    },
-    {
       "key": "shayuapi_com",
       "name": "🔞 鲨鱼资源站",
       "api": "https://shayuapi.com/api.php/provide/vod"
@@ -104,11 +89,6 @@
       "key": "thzy1_me",
       "name": "🔞 桃花资源站",
       "api": "https://thzy1.me/api.php/provide/vod"
-    },
-    {
-      "key": "api_souavzyw_net",
-      "name": "🔞 搜av资源站",
-      "api": "https://api.souavzyw.net/api.php/provide/vod"
     },
     {
       "key": "api_vnzyz_com",
@@ -161,24 +141,15 @@
       "api": "https://www.pgxdy.com/api/json.php"
     },
     {
-      "key": "xiangjiaozyw_com",
-      "name": "🔞 香蕉资源站",
-      "api": "https://www.xiangjiaozyw.com/api.php/provide/vod"
-    },
-    {
       "key": "xrbsp_com",
       "name": "🔞 X水机资源站",
       "api": "https://www.xrbsp.com/api/json.php"
     },
     {
-      "key": "xxavs_com",
-      "name": "🔞 湿乐园资源站",
-      "api": "https://xxavs.com/api.php/provide/vod"
-    },
-    {
-      "key": "xxibaozyw_com",
-      "name": "🔞 细胞网资源站",
-      "api": "https://www.xxibaozyw.com/api.php/provide/vod"
+      "key": "apiyutu_com",
+      "name": "🔞 玉兔资源站 (备用1)",
+      "api": "https://apiyutu.com/api.php/provide/vod",
+      "search": true
     },
     {
       "key": "beiyong_slapibf_com",

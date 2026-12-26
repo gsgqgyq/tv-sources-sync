@@ -124,6 +124,7 @@ PROVIDER_FAMILY_RULES = [
     ("xingba", ("xingba111", "xingba222")),
     ("ckzy", ("ckzy.me", "ckzy1.com")),
     ("hsck", ("hsckzy888", "hsckzy.xyz")),
+    ("yutu_lsb", ("apiyutu", "apilsbzy")),
 ]
 
 # Known adult hosts (always blocked from SFW outputs even if listed upstream)
@@ -804,6 +805,7 @@ def main():
     write_json(os.path.join(DIST_DIR, "eshow-full.json"), to_eshow_db(for_target(sfw_full, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-full-plus18.json"), to_eshow_db(for_target(full_plus18, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-shorts.json"), to_eshow_db(for_target(curated_shorts, "eshow")))
+    write_json(os.path.join(DIST_DIR, "eshow-adult-primary.json"), to_eshow_db(for_target(adult_primary, "eshow")))
     write_json(os.path.join(DIST_DIR, "eshow-adult.json"), to_eshow_db(for_target(adult, "eshow")))
 
     # Write OUONNKI TV outputs (SFW + isolated 18+ split, native auto-refresh bare array)
@@ -813,6 +815,7 @@ def main():
     write_json(os.path.join(DIST_DIR, "ouonnki-full.json"), to_ouonnki_sub(for_target(sfw_full, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-full-plus18.json"), to_ouonnki_sub(for_target(full_plus18, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-shorts.json"), to_ouonnki_sub(for_target(curated_shorts, "ouonnki")))
+    write_json(os.path.join(DIST_DIR, "ouonnki-adult-primary.json"), to_ouonnki_sub(for_target(adult_primary, "ouonnki")))
     write_json(os.path.join(DIST_DIR, "ouonnki-adult.json"), to_ouonnki_sub(for_target(adult, "ouonnki")))
 
     # Write Live M3U list
